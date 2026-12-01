@@ -58,3 +58,19 @@
 
 **Sugestões**
 * Releia, no capítulo 15 do Ekman, a seção *Attention in Sequence-to-Sequence Networks*, sobre como os pesos mudam a cada palavra gerada, e a revisão de linguagem da turma. Ao justificar um Falso, refaça o argumento até ele contradizer a frase do enunciado.
+
+---
+
+### Nota
+
+**Total:** 0,55 / 0,60
+
+**1. Linguagem** (0,25 / 0,30)
+- **A)** 0,10 / 0,10
+- **B)** 0,05 / 0,10
+- **C)** 0,10 / 0,10
+
+**2. Navegação** (0,30 / 0,30)
+- **A)** 0,10 / 0,10
+- **B)** 0,10 / 0,10
+- **C)** 0,10 / 0,10
