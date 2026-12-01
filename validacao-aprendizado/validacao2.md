@@ -65,7 +65,7 @@ Para entender as dúvidas dos passageiros, o assistente precisa transformar text
 
 ---
 
-### Nota
+## Nota
 
 **Total:** 0,50 / 0,60
 
