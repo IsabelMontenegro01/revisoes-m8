@@ -405,5 +405,3 @@ A_{\text{nova}} = g(WA+B)
 &emsp;Essa sequência resume o funcionamento de uma rede neural durante o treinamento.
 
 **Entrada → soma ponderada → viés → função de ativação → próxima camada → previsão → cálculo da perda → Backpropagation → atualização dos parâmetros.**
-
-
