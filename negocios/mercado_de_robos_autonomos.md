@@ -1,4 +1,4 @@
-# Estudo: O Mercado de Robôs Autônomos
+# Estudo: O Mercado de Robôs Autônomos (aula 1, semana 2)
 
 ## 1. Introdução e objetivos
 

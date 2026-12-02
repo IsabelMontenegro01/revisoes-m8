@@ -1,4 +1,4 @@
-# Estudo: Tipos de Inovação
+# Estudo: Tipos de Inovação (aula 4, semana 8)
 
 ## 1. Introdução e objetivos
 

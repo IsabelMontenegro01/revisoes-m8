@@ -1,4 +1,4 @@
-# Estudo: Consumidor Figital e Omnichannel
+# Estudo: Consumidor Figital e Omnichannel (aula 2, semana 5)
 
 ## 1. Introdução e objetivos
 
