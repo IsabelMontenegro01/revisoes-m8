@@ -4,78 +4,59 @@
 
 ## 1. Computação
 
-### 1.1 Fabi
+### Fabi
 
-[ROS 2, Gazebo, SLAM, AMCL e Nav2](../fabi/sprint2/resumo.md)
+[**1.** ROS 2, Gazebo, SLAM, AMCL e Nav2](../fabi/sprint2/resumo.md)
 
-[Pose, transformações e odometria](../fabi/sprint3/pose-transf-odom.md)
+[**2.** Pose, transformações e odometria](../fabi/sprint3/pose-transf-odom.md)
 
-[Mapas, Distance Transform, OctoMap e A*](../fabi/sprint3/mapas.md) 
+[**3.** Mapas, Distance Transform, OctoMap e A*](../fabi/sprint3/mapas.md) 
 
-### 1.2 Murilo
+### Murilo
 
-#### Grafos: BFS e DFS
+[**1.** Grafos: BFS e DFS (seções 1 e 2)](../murilo/sprint2/resumo.md) 
 
-[Grafos: BFS e DFS (seções 1 e 2)](../murilo/sprint2/resumo.md) 
+[**2.** Otimização em grafos: Dijkstra e Prim (seções 3 e 4)](../murilo/sprint2/resumo.md) 
 
-#### Otimização em grafos: Dijkstra e Prim
+[**3.** Fila de prioridade, heap binária e A* (seções 5 a 7)](../murilo/sprint2/resumo.md) 
 
-[sprint2 (seções 3 e 4)](../murilo/sprint2/resumo.md) 
+### Jeff
 
-#### Fila de prioridade, heap binária e A*
+[**1.** Pré-processamento, Bag of Words, TF-IDF e similaridade de cosseno](../jeff/sprint2/resumo.md)
 
-[sprint2 (seções 5 a 7)](../murilo/sprint2/resumo.md) 
+[**2.** Word2Vec (seção 5)](../jeff/sprint2/resumo.md) 
 
-### 1.3 Jeff
+[**3.** RNN](../jeff/sprint3/rnn.md) 
 
-#### Pré-processamento, Bag of Words, TF-IDF e similaridade de cosseno
+[**4.** LSTM](../jeff/sprint3/lstm.md) 
 
-[sprint2](../jeff/sprint2/resumo.md)
+[**5.** GRU](../jeff/sprint3/gru.md) 
 
-#### Word2Vec
-
-[sprint2 (seção 5)](../jeff/sprint2/resumo.md) 
-
-#### RNN
-
-[sprint3](../jeff/sprint3/rnn.md) 
-
-#### LSTM
-
-[sprint3](../jeff/sprint3/lstm.md) 
-
-#### GRU
-
-[sprint3](../jeff/sprint3/gru.md) 
-
-#### Seq2Seq, Encoder-Decoder e Atenção
-
-[sprint3](../jeff/sprint3/seq2seq.md) 
+[**6.** Seq2Seq, Encoder-Decoder e Atenção](../jeff/sprint3/seq2seq.md) 
 
 ## 2. Matemática
 
-#### Redes neurais e Feedforward
+[**1.** Redes neurais e Feedforward](../matematica/desafio1/feedforward.md) 
 
-[desafio1](../matematica/desafio1/feedforward.md) 
+[**2.** Backpropagation](../matematica/desafio2/backpropagation.md) 
 
-#### Backpropagation
+[**3.** Transformers](../matematica/gpt/transformers.md) 
 
-[desafio2](../matematica/desafio2/backpropagation.md) 
 
 ## 3. Negócios
 
-ainda n tem
+[**1.** Mercado de Robôs Autônomos](../negocios/mercado_de_robos_autonomos.md) 
+
+[**2.** Consumidor Figital e Omnichanel](../negocios/consumidor_figital_e_omnichannel.md) 
+
+[**3.** Economia de Inovação](../negocios/mercado_de_inovacao.md) 
+
+[**4.** Tipos de Inovação](../negocios/tipos_de_inovação.md) 
 
 ## 4. Design
 
-ainda n tem
+[**1.** Confiança, Takeover e eHMI](../design/resumo.md)
 
 ## 5. Liderança
 
-#### Poder, hierarquia e o caso Challenger
-
-[sem3](../lideranca/sem3.md)
-
-#### Objetivos compartilhados, 5 disfunções de um time e team building
-
-[sem5](../lideranca/sem5.md)
+[**1.** Relações de poder e Team Building](../lideranca/resumo.md)
