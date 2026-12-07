@@ -12,6 +12,8 @@
 
 [**3.** Mapas, Distance Transform, OctoMap e A*](../fabi/sprint3/mapas.md) 
 
+[**4.** PRM](../fabi/sprint4/resumo.md) 
+
 ### Murilo
 
 [**1.** Grafos: BFS e DFS (seções 1 e 2)](../murilo/sprint2/resumo.md) 
@@ -33,6 +35,8 @@
 [**5.** GRU](../jeff/sprint3/gru.md) 
 
 [**6.** Seq2Seq, Encoder-Decoder e Atenção](../jeff/sprint3/seq2seq.md) 
+
+[**7.** Transformers](../jeff/sprint4/transformers.md) 
 
 ## 2. Matemática
 
