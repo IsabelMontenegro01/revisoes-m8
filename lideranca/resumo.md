@@ -37,8 +37,6 @@
 | **Premiador** (recompensa) | Da capacidade de conceder benefícios e recompensas |
 | **Coercitivo** | Da capacidade de punir ou impor sanções |
 
-&emsp;Questão para reflexão: qual perfil de poder você mais exerce?
-
 ### 2.3 Hierarquia saudável: as 4 sugestões de Lindy Greer
 
 1. **Construa uma hierarquia baseada na expertise:** quem decide é quem mais entende do assunto, não só quem tem o cargo;
@@ -48,16 +46,7 @@
 
 &emsp;As **quatro chaves** usadas para avaliar uma hierarquia: responsabilidades claras? Critérios de decisão justos? Todos têm **voz real** (e não só formal)? A dinâmica é sustentável?
 
-## 3. Aplicação: mapear o poder no grupo
-
-&emsp;A atividade ponderada transforma a teoria em diagnóstico do próprio grupo de projeto:
-
-1. **Mapa de decisões:** listar 3 a 5 decisões reais e registrar quem decidiu, quem foi consultado e quem só soube depois. O poder é **formal** (alguém foi designado) ou **informal** (a opinião de alguém simplesmente pesa mais)?
-2. **Avaliação pelas quatro chaves:** clareza, justiça, voz real e sustentabilidade;
-3. **Identificação de risco:** apontar uma decisão em que a estrutura do grupo deixaria passar um erro sem questionamento (a "Challenger" do projeto);
-4. **Posição e proposta:** onde você está no mapa (decide, é consultado ou fica sabendo depois), se isso é escolha ou acaso, e 2 a 3 mudanças concretas, indicando qual geraria mais resistência.
-
-&emsp;Questão de consolidação: **hierarquias são boas ou ruins?** Resposta: depende de como são construídas; hierarquias baseadas em expertise e com baixa distância de poder servem à coletividade.
+>**Hierarquias são boas ou ruins?** Resposta: depende de como são construídas; hierarquias baseadas em expertise e com baixa distância de poder servem à coletividade.
 
 ---
 
@@ -120,13 +109,9 @@
 
 &emsp;Os 5 Cs são o lado "positivo" das 5 disfunções: o que cada pessoa pode fazer para que o time não adoeça.
 
-## 8. Aplicação: diagnóstico do próprio time
-
-&emsp;Realizar uma **conversa de diagnóstico** (uma facilitação) e planejar o team building do grupo, respondendo: **qual é a principal disfunção do nosso time?** O case de aquecimento segue a mesma lógica: que decisão tomar, qual a disfunção principal e como superá-la.
-
 ---
 
-## 9. Conceitos que você precisa dominar
+## 8. Conceitos que você precisa dominar
 
 - **Normalização do desvio:** processo em que um comportamento desviante vira rotina e deixa de ser percebido como risco por quem está dentro da organização.
 - **Liderança:** todo esforço para influenciar o comportamento de um indivíduo ou grupo.
@@ -146,7 +131,7 @@
 - **Harmonia artificial:** concordância aparente que esconde o medo do conflito.
 - **5 Cs:** cooperação, coordenação, comunicação, conforto e resolução de conflitos.
 
-## 10. Resumo geral
+## 9. Resumo geral
 
 &emsp;Os dois temas tratam de como as relações entre pessoas moldam as decisões e os resultados de um grupo. A liderança é entendida como influência, e a influência vem de diferentes fontes de poder: cargo, conhecimento, carisma, recompensa e punição.
 
