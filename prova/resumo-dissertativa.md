@@ -4,12 +4,6 @@
 > **A** (Jeff): modelo de linguagem · **B** (Murilo + Fabi): caminhos · **C** (Fabi): navegação e decisões (parecido com o labirinto).
 > Ficaram de fora: pré-processamento detalhado (stemming, BPE), contagem de parâmetros em Keras, DFS, PRM/RRT, maldição da dimensionalidade, OctoMap, detalhes de Euler/quaternion.
 
-## Como responder uma dissertativa de design de sistema
-1. **Defina o que é "bom"** (menor distância? menor tempo? menor risco?) antes de escolher o algoritmo.
-2. **Escolha e justifique** (por que esse e não o outro?). Toda escolha tem um **trade-off**: nomeie-o.
-3. **Valide com dados**: custo igual ao ótimo? divergências do mapa? nós expandidos?
-4. **Diga o que mudaria** se a condição mudasse (mapa dinâmico, robô real, limite de bateria).
-
 ---
 # PARTE A: Modelo de linguagem (Jeff)
 
