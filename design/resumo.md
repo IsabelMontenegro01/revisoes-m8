@@ -22,7 +22,13 @@
 
 &emsp;**Encanto:** mudou a tecnologia, não a reação, pois nos apegamos ao que parece vivo. Se a máquina "finge sentir" e a confiança é quebrada, a responsabilidade é de quem acreditou ou de quem projetou a ilusão?
 
-&emsp;**Ameaça:** a resposta ao medo da criatura que escapa ao criador foi dar-lhe regras. As **Três Leis da Robótica** (Asimov, 1942) mandam: (1) não ferir um humano nem, por omissão, deixar que sofra mal; (2) obedecer às ordens humanas, exceto se contrariarem a 1ª; (3) proteger a própria existência, desde que não contrarie as anteriores. Na estação, as leis entram em conflito: se um passageiro diz "não me sinto bem" mas pede só o banheiro, vence proteger (1ª) ou obedecer (2ª)?
+&emsp;**Ameaça:** a resposta ao medo da criatura que escapa ao criador foi dar-lhe regras. As **Três Leis da Robótica** (Asimov, 1942) mandam:
+
+(1) não ferir um humano nem, por omissão, deixar que sofra mal; 
+(2) obedecer às ordens humanas, exceto se contrariarem a 1ª; 
+(3) proteger a própria existência, desde que não contrarie as anteriores. 
+
+Na estação, as leis entram em conflito: se um passageiro diz "não me sinto bem" mas pede só o banheiro, vence proteger (1ª) ou obedecer (2ª)?
 
 ### 2.1 Confiança calibrada
 
@@ -69,7 +75,10 @@
 
 &emsp;**Takeover** é o sistema devolver o controle ao humano. O risco está no **intervalo entre o pedido e a ação do humano**. A **consciência situacional** (Endsley, 1995) tem três níveis: **perceber** o que acontece, **entender** o que significa e **prever** o que vem. O ponto-chave: **quanto mais o robô faz sozinho, mais o humano demora a assumir** (problema do *out-of-the-loop*).
 
-&emsp;Lições de robôs de resgate (Murphy, 2004): (1) as equipes recusavam robôs totalmente autônomos, pois o humano precisa poder intervir; (2) o comportamento **sem link** é decisão de projeto (um robô se perdeu ao perder o sinal); (3) cada robô exigia duas pessoas, então a **carga do operador** precisa ser medida.
+&emsp;Lições de robôs de resgate (Murphy, 2004): 
+(1) as equipes recusavam robôs totalmente autônomos, pois o humano precisa poder intervir; 
+(2) o comportamento **sem link** é decisão de projeto (um robô se perdeu ao perder o sinal); 
+(3) cada robô exigia duas pessoas, então a **carga do operador** precisa ser medida.
 
 ### 3.5 Casos reais na Ásia
 
