@@ -629,80 +629,227 @@ e) O robô deve responder apenas com o LLM, pois os passageiros esperam que um c
 
 # 4. Matemática
 
-### Questão M1
+&emsp;Esta seção se baseia principalmente nos **Desafios de Matemática 1 e 2** (`matematica/desafio1/desafio1.pdf` e `matematica/desafio2/desafio2.pdf`): o mesmo contexto do robô de serviço na estação, os mesmos tipos de afirmação e cálculos feitos sem calculadora. Os desafios usam dois formatos:
 
-&emsp;Uma distribuidora de energia usa uma rede neural para detectar fraudes. A rede tem três entradas (x1, x2, x3), uma camada oculta com dois neurônios (h1 e h2) com ReLU(x) = max(0, x) e uma saída y com sigmoide σ(x) = 1/(1 + e^(−x)). A saída indica fraude (1) se y > 0,5.
+- **Soma:** cada afirmação vale (1), (2) ou (4), e você informa a soma das corretas (de 0 a 7).
+- **Seleção:** uma alternativa correta.
 
-| Parâmetro | Valor | Parâmetro | Valor |
-|---|---:|---|---:|
-| w11 | 0,5 | w21 | −1,0 |
-| w12 | −0,25 | w22 | 0,5 |
-| w13 | 1,0 | w23 | 0,5 |
-| b1 | 0,5 | b2 | −1,5 |
-| w31 (h1 → y) | 0,5 | w32 (h2 → y) | 1,5 |
-| b3 | −0,5 | | |
+&emsp;Na prova regular, o formato é A–E. Por isso, a maioria das questões abaixo está em A–E, mas algumas mantêm o formato **soma** para você treinar dos dois jeitos.
 
-&emsp;Para um cliente com x1 = 2, x2 = 4 e x3 = 1, e usando e^(−0,25) ≈ 0,78, o resultado do modelo é:
+## 4.1 Redes neurais, pesos e ativações (Desafio 1)
 
-a) y ≈ 0,22, o que indica que o cliente não é fraudador.
-b) y ≈ 0,56, o que indica que o cliente é fraudador.
-c) y = 0,25, o que indica que o cliente não é fraudador.
-d) y ≈ 0,92, o que indica que o cliente é fraudador.
-e) y = −1,25, o que indica que o cliente não é fraudador.
+### Questão M1 (teórica)
 
-<details><summary>Ver resposta</summary>
+&emsp;O pipeline de um robô de serviço autônomo usa uma rede feedforward multicamadas (MLP) para classificar as intenções dos passageiros em uma estação. Sobre a estrutura e o fluxo de sinais dessa rede, avalie as afirmações:
 
-**Resposta: B.**
-- z_h1 = 0,5·2 − 0,25·4 + 1,0·1 + 0,5 = 1 − 1 + 1 + 0,5 = **1,5** → ReLU = 1,5
-- z_h2 = −1,0·2 + 0,5·4 + 0,5·1 − 1,5 = −2 + 2 + 0,5 − 1,5 = **−1** → ReLU = **0**
-- z_y = 0,5·1,5 + 1,5·0 − 0,5 = **0,25**
-- y = 1 / (1 + 0,78) = 1 / 1,78 ≈ **0,56** > 0,5 → fraudador
+I. Os neurônios da camada de entrada calculam somas ponderadas com bias e aplicam funções não lineares antes de repassar o sinal.
+II. A camada de saída retroage diretamente sobre os sensores físicos para recalibrar o ganho de leitura em tempo real.
+III. Na execução matricial, uma camada intermediária só inicia o processamento depois que todos os neurônios da camada imediatamente anterior concluíram suas ativações.
 
-Pegadinhas: (A) é o resultado de quem **esquece a ReLU** em h2 (z_y = 0,75 − 1,5 − 0,5 = −1,25; σ(−1,25) ≈ 0,22). (C) e (E) param antes da sigmoide. A sigmoide nunca dá valor negativo.
+É correto o que se afirma em:
 
-</details>
-
-### Questão M2
-
-&emsp;Uma rede feedforward recebe um vetor de entrada X com 5 características (5 × 1), tem uma camada oculta com 8 neurônios e uma camada de saída com 3 neurônios (softmax). As camadas seguem Z1 = W1·X + b1 e Z2 = W2·A1 + b2. Quais são as dimensões de W1, b1, W2 e b2?
-
-a) W1: 5 × 8; b1: 5 × 1; W2: 8 × 3; b2: 8 × 1.
-b) W1: 8 × 5; b1: 8 × 1; W2: 3 × 8; b2: 3 × 1.
-c) W1: 8 × 5; b1: 5 × 1; W2: 3 × 8; b2: 8 × 1.
-d) W1: 8 × 8; b1: 8 × 1; W2: 3 × 3; b2: 3 × 1.
-e) W1: 5 × 5; b1: 1 × 8; W2: 8 × 8; b2: 1 × 3.
+a) I, apenas.
+b) II, apenas.
+c) III, apenas.
+d) I e III, apenas.
+e) I, II e III.
 
 <details><summary>Ver resposta</summary>
 
-**Resposta: B.** Regra: **W tem (neurônios da camada) × (entradas da camada)** e **b tem (neurônios da camada) × 1**. W1·X = (8 × 5)·(5 × 1) = 8 × 1 = A1. W2·A1 = (3 × 8)·(8 × 1) = 3 × 1. Total de parâmetros: (40 + 8) + (24 + 3) = 75.
+**Resposta: C.** I é falsa: a camada de entrada só **recebe e repassa** os dados (cada unidade representa uma característica); quem calcula z = Wx + b e aplica a ativação são as camadas ocultas e a de saída. II é falsa: no feedforward, o sinal vai da entrada para a saída **sem retornar** às camadas anteriores, e a saída não age sobre sensores. III é verdadeira: A_nova = g(W·A + B) depende da saída inteira da camada anterior. No formato soma do desafio, a resposta seria **4**.
 
 </details>
 
-### Questão M3
+### Questão M2 (teórica, formato soma)
 
-&emsp;Durante o treinamento de uma rede, o peso w vale 0,8, a taxa de aprendizagem é η = 0,1 e o gradiente calculado pelo backpropagation é ∂C/∂w = −0,5. Após uma atualização pelo gradiente descendente, o novo valor do peso e a interpretação correta são:
+&emsp;A equipe calibra os neurônios do módulo de triagem de emergências do robô. Avalie as afirmações sobre o papel dos pesos e do bias:
 
-a) 0,75, pois o peso sempre diminui no gradiente descendente.
-b) 0,85, pois a derivada negativa indica que aumentar o peso tende a diminuir o custo localmente.
-c) 0,30, pois o novo peso é w + ∂C/∂w.
-d) 1,30, pois o gradiente é multiplicado pelo peso.
-e) 0,80, pois o peso só muda quando a derivada é positiva.
+(1) Na implementação matricial, o bias pode ser modelado como uma camada oculta adicional formada por neurônios sem conexões sinápticas.
+(2) Se todos os pesos de um neurônio forem exatamente zero (w = 0), o potencial linear z fica constante e igual a b, e o neurônio se torna insensível às variações das entradas.
+(4) No plano das entradas (x1, x2), o vetor de pesos não nulo [w1; w2] define apenas o deslocamento da reta de decisão, sem influenciar sua inclinação.
+
+Informe a soma das afirmações corretas.
 
 <details><summary>Ver resposta</summary>
 
-**Resposta: B.** w_novo = w − η·∂C/∂w = 0,8 − 0,1·(−0,5) = 0,8 + 0,05 = **0,85**. Derivada negativa → aumentar o peso reduz o custo → o peso aumenta. Compare com o exemplo da aula: w5 = 0,6, η = 0,1, gradiente 0,2369 → w5 ≈ 0,5763 (gradiente positivo, peso diminui). Essa era a armadilha da Q10 de 2025, em que a asserção II estava falsa porque invertia esse sentido.
+**Resposta: SOMA = 2.**
+- (1) Falsa. O truque matricial é tratar o bias como um **peso extra ligado a uma entrada fixa igual a 1** (x0 = 1), e não como uma camada oculta.
+- (2) Verdadeira. z = 0·x1 + 0·x2 + b = b, qualquer que seja a entrada.
+- (4) Falsa. É o contrário: os **pesos** definem a **orientação (inclinação)** da reta w1x1 + w2x2 + b = 0, e o **bias** a **desloca**. Exemplo: com w = [1; 1], a reta é x2 = −x1 − b; mudar b desloca a reta sem girá-la, e mudar a proporção entre w1 e w2 gira a reta.
+
+Atenção: no seu Desafio 1, essa questão foi respondida como 1, mas o correto é 2. Vale revisar esse ponto.
 
 </details>
 
-### Questão M4
+### Questão M3 (teórica)
 
-&emsp;Sobre o treinamento de redes neurais, avalie as asserções e a relação proposta entre elas:
+&emsp;Sobre as funções de ativação nas camadas ocultas e de saída do robô, avalie as afirmações:
 
-I. O backpropagation, por si só, não atualiza os pesos da rede
+I. Pela composição de transformações afins, uma rede com várias camadas que usa apenas ativações lineares equivale a uma única transformação afim e, por isso, não consegue resolver problemas não linearmente separáveis, como o XOR.
+II. A ReLU, f(z) = max(0, z), limita a saída ao intervalo simétrico entre −1 e +1.
+III. A sigmoide, σ(z) = 1/(1 + e^(−z)), comprime os valores no intervalo aberto (0, 1), o que permite interpretar a saída como uma probabilidade.
+
+É correto o que se afirma em:
+
+a) I, apenas.
+b) II, apenas.
+c) I e III, apenas.
+d) II e III, apenas.
+e) I, II e III.
+
+<details><summary>Ver resposta</summary>
+
+**Resposta: C.** No formato soma: (1) + (4) = **5**. II descreve a **tanh** (−1 a 1). A ReLU vai de **0 até +∞**. Por que I é verdadeira: W2(W1x + b1) + b2 = (W2W1)x + (W2b1 + b2), que é uma única matriz e um único vetor. Sem não linearidade, empilhar camadas não aumenta o poder da rede.
+
+</details>
+
+### Questão M4 (cálculo)
+
+&emsp;No módulo de percepção do robô, um neurônio pondera a intensidade acústica (x1 = 4) e a proximidade de passageiros (x2 = 1), com pesos w = [1; −3] e bias b = −2. Avalie as afirmações:
+
+I. A contribuição do primeiro sensor (w1·x1) vale 4, e a do segundo (w2·x2) vale −3.
+II. O potencial linear do neurônio é z = −1.
+III. Com a função degrau (f(z) = 1 se z ≥ 0; f(z) = 0 se z < 0), o neurônio ativa a resposta operacional (saída 1).
+IV. Com a ReLU, a saída do neurônio seria 0.
+
+Assinale a alternativa correta.
+
+a) Somente I e II são verdadeiras.
+b) Somente I, II e IV são verdadeiras.
+c) Somente II e III são verdadeiras.
+d) Somente III e IV são verdadeiras.
+e) Todas as afirmativas são verdadeiras.
+
+<details><summary>Ver resposta</summary>
+
+**Resposta: B.** z = 1·4 + (−3)·1 − 2 = 4 − 3 − 2 = **−1**. Degrau(−1) = **0** (III falsa). ReLU(−1) = max(0, −1) = **0** (IV verdadeira). Cuidado com o sinal do bias: esquecê-lo daria z = 1 e saída 1.
+
+</details>
+
+### Questão M5 (cálculo, formato soma)
+
+&emsp;O sistema de desvio de obstáculos usa neurônios ocultos com ReLU. Dois neurônios dessa camada geram potenciais brutos z1 = 3 e z2 = −2. Avalie:
+
+(1) Se o potencial de um neurônio fosse exatamente z = 0, a ReLU computaria 0.
+(2) Se todos os pesos e o bias do primeiro neurônio forem multiplicados por 2 (seu potencial passa a 2·z1), a nova saída ativada será 6.
+(4) Se todos os pesos e o bias do segundo neurônio forem multiplicados por 2, sua saída ativada passa a ser −4.
+
+Informe a soma das afirmações corretas.
+
+<details><summary>Ver resposta</summary>
+
+**Resposta: SOMA = 3.**
+- (1) Verdadeira: ReLU(0) = max(0, 0) = 0.
+- (2) Verdadeira: 2·3 = 6 → ReLU(6) = 6. Para potenciais positivos, a ReLU é linear: multiplicar a entrada por um fator positivo multiplica a saída pelo mesmo fator.
+- (4) Falsa: 2·(−2) = −4 → ReLU(−4) = **0**. A ReLU nunca devolve valor negativo.
+
+</details>
+
+### Questão M6 (cálculo)
+
+&emsp;O processamento embarcado de telemetria propaga uma camada oculta com Z = WX + B e ReLU elemento a elemento. O vetor de leituras é X = [2; 3], e:
+
+W = [[1, −2], [3, 1]] (linha 1 = neurônio 1; linha 2 = neurônio 2) e B = [1; −4]
+
+&emsp;O vetor de potenciais Z e o vetor ativado A são, respectivamente:
+
+a) Z = [−3; 5] e A = [0; 5]
+b) Z = [−3; 5] e A = [−3; 5]
+c) Z = [3; 5] e A = [3; 5]
+d) Z = [−4; 9] e A = [0; 9]
+e) Z = [11; −1] e A = [11; 0]
+
+<details><summary>Ver resposta</summary>
+
+**Resposta: A.**
+- z1 = 1·2 + (−2)·3 + 1 = 2 − 6 + 1 = **−3** → ReLU = 0
+- z2 = 3·2 + 1·3 − 4 = 6 + 3 − 4 = **5** → ReLU = 5
+
+(D) esquece o bias (−4; 9). (E) usa as **colunas** de W no lugar das linhas. Lembre: em Z = WX + B, cada **linha** de W corresponde a um neurônio.
+
+</details>
+
+### Questão M7 (cálculo)
+
+&emsp;O subsistema de freio de emergência usa uma MLP com duas entradas, um neurônio oculto com ReLU e um neurônio de saída **linear**. A entrada é x = [1; 2]. Na camada oculta, w_h = [3; −1] e b_h = 1. Na saída, w_out = 2 e b_out = −1. Avalie as afirmações:
+
+I. O potencial linear do neurônio oculto é z_h = 2.
+II. O potencial de saída é z_out = w_out·a_h + b_out = 3.
+III. Se o peso de saída fosse reduzido a zero (w_out = 0), a saída final seria −1.
+
+Está(ão) correta(s):
+
+a) Apenas I.
+b) Apenas II.
+c) Apenas I e II.
+d) Apenas II e III.
+e) I, II e III.
+
+<details><summary>Ver resposta</summary>
+
+**Resposta: E.** z_h = 3·1 + (−1)·2 + 1 = 2 → a_h = ReLU(2) = 2. z_out = 2·2 − 1 = **3** (saída linear, então a saída é 3). Com w_out = 0: z_out = 0·2 − 1 = **−1**, só o bias sobra (o mesmo raciocínio da afirmação (2) da Questão M2).
+
+</details>
+
+### Questão M8 (cálculo)
+
+&emsp;Resolva os três itens, todos do robô da estação, e assinale a alternativa com os três resultados corretos:
+
+1. Um neurônio de triagem tem entradas x = [1; 2], pesos w = [4; −2], bias b = 0 e saída sigmoide σ(z) = 1/(1 + e^(−z)). Qual é a probabilidade de saída?
+2. Um neurônio anticolisão recebe X = [3; 1; 2], com pesos W = [2; −1; 1], bias b = −4 e ReLU. Qual é a ativação?
+3. O neurônio final de decisão recebe as ativações a1 = 2 e a2 = 3, com pesos w1 = 1 e w2 = −2 e bias b = 3. Se z_out > 0, o robô entra em Navegação Guiada (y = 1); caso contrário, em Modo Ocioso (y = 0). Qual é o modo?
+
+a) 1) 0,50; 2) 3; 3) Modo Ocioso, com z_out = −1.
+b) 1) 1,00; 2) 3; 3) Navegação Guiada, com z_out = 1.
+c) 1) 0,50; 2) 7; 3) Navegação Guiada, com z_out = 11.
+d) 1) 0,00; 2) 0; 3) Modo Ocioso, com z_out = −1.
+e) 1) 0,25; 2) 5; 3) Modo Ocioso, com z_out = −3.
+
+<details><summary>Ver resposta</summary>
+
+**Resposta: A.**
+1. z = 4·1 + (−2)·2 + 0 = 0 → σ(0) = 1/(1 + e⁰) = 1/(1 + 1) = **0,50**. Essa é a "conta sem calculadora" mais comum: sempre que z = 0, a sigmoide vale 0,5.
+2. z = 2·3 + (−1)·1 + 1·2 − 4 = 6 − 1 + 2 − 4 = **3** → ReLU = 3. (C) esquece o bias (7).
+3. z_out = 1·2 + (−2)·3 + 3 = 2 − 6 + 3 = **−1** ≤ 0 → **Modo Ocioso**. (C) ignora o sinal de w2 (2 + 6 + 3 = 11).
+
+</details>
+
+## 4.2 Backpropagation e gradiente descendente (Desafio 2)
+
+### Questão M9 (teórica)
+
+&emsp;No treinamento supervisionado do modelo de intenções do robô, a equipe usa custo quadrático e retropropagação. Avalie as afirmações:
+
+I. Quando o custo quadrático de uma amostra é exatamente zero e as derivadas locais existem, os gradientes dos parâmetros associados a essa amostra também são nulos.
+II. Geometricamente, o gradiente do custo aponta para a direção de maior aumento local, e o seu oposto orienta a minimização.
+III. Para calcular gradientes através das ativações, a implementação precisa das derivadas locais, ou de uma convenção de subgradiente nos pontos em que a derivada não existe (como a ReLU em z = 0).
+
+É correto o que se afirma em:
+
+a) I, apenas.
+b) II, apenas.
+c) I e II, apenas.
+d) II e III, apenas.
+e) I, II e III.
+
+<details><summary>Ver resposta</summary>
+
+**Resposta: E.** No formato soma: 1 + 2 + 4 = **7**.
+- I: com C = (a − y)²/2, a derivada ∂C/∂a = (a − y). Se o custo é zero, a = y e ∂C/∂a = 0; pela regra da cadeia, todos os gradientes dessa amostra são multiplicados por zero.
+- II: é por isso que a atualização é w − η·∂C/∂w (vai **contra** o gradiente).
+- III: a ReLU não tem derivada em z = 0, e as bibliotecas adotam uma convenção (normalmente 0).
+
+</details>
+
+### Questão M10 (teórica)
+
+&emsp;No módulo de controle motor do robô, um neurônio usa z = w·x + b, a = f(z) e custo C. Avalie as asserções e a relação proposta entre elas:
+
+I. O termo intermediário δ = ∂C/∂z pode ser calculado uma única vez e reutilizado nos gradientes do peso e do bias
 
 PORQUE
 
-II. o backpropagation usa a regra da cadeia para calcular os gradientes do custo em relação aos pesos e vieses, e quem efetivamente atualiza os parâmetros é o algoritmo de otimização, como o gradiente descendente.
+II. pela regra da cadeia, ∂C/∂w = δ·∂z/∂w = δ·x e ∂C/∂b = δ·∂z/∂b = δ·1, já que a derivada de z em relação a w é a entrada x e em relação a b é 1.
 
 a) As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.
 b) As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.
@@ -712,80 +859,149 @@ e) As asserções I e II são proposições falsas.
 
 <details><summary>Ver resposta</summary>
 
-**Resposta: A.** É uma das distinções que o material mais repete: **backpropagation calcula os gradientes; o gradiente descendente usa os gradientes para atualizar os parâmetros**. Fluxo: feedforward → perda → backpropagation → atualização → repetição.
+**Resposta: A.** Os dois gradientes compartilham o fator δ; muda só o último fator (x para o peso, 1 para o bias). Por isso, **o gradiente do bias é igual ao próprio δ**. Consequência importante: se a derivada local da ativação for zero (por exemplo, ReLU com z < 0), δ = 0 e a contribuição de gradiente desse caminho é nula.
 
 </details>
 
-### Questão M5
+### Questão M11 (teórica)
 
-&emsp;Uma rede profunda com 12 camadas ocultas, todas com ativação sigmoide, apresenta o seguinte comportamento: os pesos das últimas camadas mudam normalmente, mas os das primeiras camadas quase não se alteram ao longo das épocas. A explicação e uma medida adequada são:
+&emsp;O otimizador embarcado ajusta os pesos com a regra w_novo = w − η·∂C/∂w, com η > 0. Avalie as afirmações:
 
-a) Explosão do gradiente; a solução é aumentar a taxa de aprendizagem.
-b) Overfitting; a solução é remover o conjunto de validação.
-c) Desaparecimento do gradiente, porque a sigmoide saturada tem derivada próxima de zero e esses fatores pequenos se multiplicam na retropropagação; uma medida é usar ReLU nas camadas ocultas.
-d) Neurônios mortos (dying ReLU); a solução é trocar a ReLU pela função degrau.
-e) Mínimo global atingido; não é necessária nenhuma medida.
+I. Uma taxa de aprendizagem excessivamente alta pode causar oscilações ou divergência durante o ajuste.
+II. Com taxa fixa e um gradiente que tende a zero, o tamanho do passo também tende a zero, mesmo sem garantia de ter chegado ao mínimo global.
+III. O sinal negativo da regra faz o parâmetro caminhar obrigatoriamente no mesmo sentido do gradiente do custo.
+
+É correto o que se afirma em:
+
+a) I, apenas.
+b) III, apenas.
+c) I e II, apenas.
+d) II e III, apenas.
+e) I, II e III.
 
 <details><summary>Ver resposta</summary>
 
-**Resposta: C.** No backpropagation, os gradientes são **produtos** de fatores ao longo das camadas; se os fatores forem pequenos (sigmoide saturada), o gradiente encolhe ao voltar, e as primeiras camadas quase não aprendem. A ReLU ajuda em parte desse problema. (D) Errada: a rede não usa ReLU, e a função degrau tem derivada zero em quase todos os pontos, o que piora o treinamento.
+**Resposta: C.** No formato soma: 1 + 2 = **3**. III é falsa: o sinal negativo faz o parâmetro andar no sentido **oposto** ao gradiente. II é verdadeira porque o passo é η·∂C/∂w: se o gradiente vai a zero (em um mínimo local, num ponto de sela ou numa região plana), o passo some, e o gradiente descendente não garante o mínimo global.
 
 </details>
 
-### Questão M6
+### Questão M12 (cálculo, formato soma)
 
-&emsp;Uma equipe precisa escolher a função de ativação da camada de saída em dois problemas:
+&emsp;O módulo de navegação usa um neurônio de saída linear para prever um índice de velocidade segura. Nesta amostra, a saída é a = 13, o alvo é y = 10, e o custo instantâneo é C = (a − y)²/2. Avalie:
 
-1. Classificar cada imagem de câmera de uma estação em **exatamente uma** de quatro classes: plataforma vazia, normal, cheia ou superlotada.
-2. Indicar, para cada imagem, a presença de **qualquer combinação** de: carrinho de bebê, cadeira de rodas e bicicleta.
+(1) Se a saída passasse a coincidir com o alvo (a = y), o custo e a derivada ∂C/∂a seriam ambos nulos.
+(2) O resíduo a − y vale −3.
+(4) O custo instantâneo dessa amostra vale 4,5.
 
-&emsp;As escolhas mais adequadas são, respectivamente:
-
-a) Sigmoide e softmax.
-b) Softmax e sigmoide (uma por classe).
-c) ReLU e softmax.
-d) Tanh e degrau.
-e) Softmax e softmax.
+Informe a soma das afirmações corretas.
 
 <details><summary>Ver resposta</summary>
 
-**Resposta: B.** Classes **mutuamente exclusivas** → softmax (as saídas somam 1). Várias classes **podem estar presentes ao mesmo tempo** → sigmoide independente em cada saída. ReLU é típica de camadas ocultas, e tanh produz valores entre −1 e 1.
+**Resposta: SOMA = 5.**
+- (1) Verdadeira: C = 0 e ∂C/∂a = a − y = 0.
+- (2) Falsa: a − y = 13 − 10 = **+3** (o sinal importa! −3 seria y − a).
+- (4) Verdadeira: C = 3²/2 = 9/2 = **4,5**.
+
+Repare que o "/2" existe para simplificar a derivada: ∂C/∂a = 2(a − y)/2 = a − y.
 
 </details>
 
-### Questão M7
+### Questão M13 (cálculo)
 
-&emsp;Um conjunto de treinamento tem 12.000 exemplos. A equipe usa mini-batch gradient descent com lotes de 400 exemplos e treina por 10 épocas. Quantas atualizações de parâmetros (iterações) acontecem no total?
+&emsp;O classificador de alerta do robô calcula z = w·x + b, a = z (saída linear) e C = (a − y)²/2. Para a amostra x = 2, w = 4, b = 1 e y = 6, os valores de δ = ∂C/∂z, ∂C/∂b e ∂C/∂w são, respectivamente:
 
-a) 10
-b) 30
-c) 300
-d) 4.000
-e) 120.000
+a) 3, 3 e 6
+b) −3, −3 e −6
+c) 3, 6 e 3
+d) 9, 9 e 18
+e) 3, 1 e 2
 
 <details><summary>Ver resposta</summary>
 
-**Resposta: C.** 12.000 / 400 = **30 minilotes por época** = 30 atualizações por época. 30 × 10 épocas = **300**. (B) é o número de uma única época. (E) seria o SGD estrito (um exemplo por vez) em 10 épocas.
+**Resposta: A.**
+- Feedforward: z = 4·2 + 1 = 9 → a = 9.
+- δ = ∂C/∂a · ∂a/∂z = (a − y)·1 = 9 − 6 = **3**.
+- ∂C/∂b = δ·1 = **3**.
+- ∂C/∂w = δ·x = 3·2 = **6**.
+
+(B) troca o sinal do resíduo (y − a). (D) usa a saída no lugar do resíduo. Mais um treino, no estilo da questão VIII do desafio: com x = 4, a = 4 e y = 6, ∂C/∂w = (4 − 6)·4 = **−8**.
 
 </details>
 
-### Questão M8
+### Questão M14 (cálculo)
 
-&emsp;Uma rede prevê a = 0,6 para um exemplo cujo valor esperado é y = 1, e a = 0,9 para outro cujo valor esperado é y = 0. Usando o erro quadrático C = (a − y)², o custo médio (MSE) desses dois exemplos é:
+&emsp;O otimizador de triagem executa um passo de gradiente descendente com Δp = −η·g_p e p_novo = p + Δp. Os valores atuais são w = 5, b = −2, g_w = −6, g_b = 4 e η = 0,5. Avalie as afirmações:
 
-a) 0,25
-b) 0,485
-c) 0,50
-d) 0,97
-e) 1,30
+I. O passo aplicado ao peso vale Δw = +3.
+II. O novo peso é w = 2.
+III. O passo aplicado ao bias vale Δb = −2, e o novo bias é b = −4.
+
+Está(ão) correta(s):
+
+a) Apenas I.
+b) Apenas II.
+c) Apenas I e III.
+d) Apenas II e III.
+e) I, II e III.
 
 <details><summary>Ver resposta</summary>
 
-**Resposta: B.** C1 = (0,6 − 1)² = 0,16; C2 = (0,9 − 0)² = 0,81. MSE = (0,16 + 0,81) / 2 = 0,97 / 2 = **0,485**. (D) é a soma sem dividir por N.
+**Resposta: C.**
+- Δw = −0,5·(−6) = **+3** → w_novo = 5 + 3 = **8** (II falsa: 2 seria 5 − 3, sinal invertido).
+- Δb = −0,5·4 = **−2** → b_novo = −2 − 2 = **−4**.
+
+Regra prática: **gradiente negativo → o parâmetro sobe; gradiente positivo → o parâmetro desce.** Treino rápido no estilo do desafio: w = 9, ∂C/∂w = 10, η = 0,2 → w_novo = 9 − 2 = **7**.
 
 </details>
 
-### Questão M9
+### Questão M15 (cálculo)
+
+&emsp;Na rede de navegação do robô, um neurônio oculto com ReLU alimenta um único neurônio de saída. O delta de saída é δ_out = 2, o peso da conexão é w_out = −3, o potencial oculto está na região positiva (z_h > 0) e o peso oculto analisado recebe a entrada x_h = 5. Avalie as afirmações:
+
+I. Na região positiva da ReLU, a derivada ∂a_h/∂z_h vale 1.
+II. O delta oculto é δ_h = δ_out·w_out·ReLU′(z_h) = −6.
+III. O gradiente do bias oculto vale −6, e o gradiente do peso oculto vale −30.
+IV. Se o potencial oculto estivesse na região negativa (z_h < 0), todos esses gradientes seriam nulos.
+
+Assinale a alternativa correta.
+
+a) Somente I e II são verdadeiras.
+b) Somente II e III são verdadeiras.
+c) Somente I, II e III são verdadeiras.
+d) Somente III e IV são verdadeiras.
+e) Todas as afirmativas são verdadeiras.
+
+<details><summary>Ver resposta</summary>
+
+**Resposta: E.**
+- ReLU′(z) = 1 para z > 0 e 0 para z < 0.
+- δ_h = 2·(−3)·1 = **−6**.
+- ∂C/∂b_h = δ_h = **−6**; ∂C/∂w_h = δ_h·x_h = −6·5 = **−30**.
+- Com z_h < 0, ReLU′ = 0 → δ_h = 0 → nada se atualiza nesse neurônio. É o mecanismo dos **neurônios mortos (dying ReLU)**.
+
+É a retropropagação para camadas anteriores: pegar o delta da camada seguinte, multiplicar pelo peso da conexão (somar, se houver vários) e multiplicar pela derivada da ativação do neurônio atual.
+
+</details>
+
+### Questão M16 (cálculo)
+
+&emsp;Um neurônio oculto com ativação **sigmoide** alimenta um único neurônio de saída. O delta de saída é δ_out = 0,5, o peso da conexão é w_out = 4, e a ativação oculta no ponto analisado é a_h = 0,5. Sabendo que σ′(z) = σ(z)·(1 − σ(z)), o delta do neurônio oculto é:
+
+a) 2,0
+b) 0,5
+c) 0,25
+d) −0,5
+e) 0,0
+
+<details><summary>Ver resposta</summary>
+
+**Resposta: B.** σ′ = 0,5·(1 − 0,5) = **0,25**, que é o **maior valor possível** da derivada da sigmoide. δ_h = 0,5·4·0,25 = **0,5**. (A) esquece a derivada da ativação (0,5·4 = 2). Como σ′ ≤ 0,25, cada camada sigmoide multiplica o gradiente por no máximo 0,25, e isso explica o **desaparecimento do gradiente** em redes profundas com sigmoide. Para treinar a versão do desafio: δ_out = 8, w_out = −3, f′ = 1 → δ_h = **−24**.
+
+</details>
+
+## 4.3 Atenção e embeddings (Transformers)
+
+### Questão M17
 
 &emsp;No mecanismo de self-attention, considere três tokens com embeddings de dimensão d = 2, e Q = K = V = E:
 
@@ -815,7 +1031,7 @@ e) (1,00; 0,00; 1,00)
 
 </details>
 
-### Questão M10
+### Questão M18
 
 &emsp;Sobre a fórmula softmax(QKᵀ / √d_k)·V, avalie as afirmações:
 
@@ -838,7 +1054,7 @@ e) Todas as afirmativas são verdadeiras.
 
 </details>
 
-### Questão M11
+### Questão M19
 
 &emsp;Na codificação posicional senoidal com dimensão d = 4, θ = pos / 10000^(2i/d), PE(pos, 2i) = sen(θ) e PE(pos, 2i+1) = cos(θ). Para a posição pos = 2, os valores de θ para i = 0 e i = 1 são, respectivamente:
 
@@ -854,7 +1070,7 @@ e) 0 e 2
 
 </details>
 
-### Questão M12
+### Questão M20
 
 &emsp;Sobre embeddings e a motivação do Transformer, assinale a alternativa correta:
 
@@ -871,6 +1087,7 @@ e) Os eixos dos embeddings de modelos reais são definidos manualmente, como "do
 </details>
 
 ---
+
 
 # 5. Computação
 
@@ -1596,7 +1813,7 @@ Seguindo os antecessores de trás para frente: F ← E ← D ← B ← C ← A. 
 
 ### Discursiva 4 — Self-attention à mão
 
-&emsp;Usando os vetores da Questão M9 (trem (1, 0), atraso (0, 1), plataforma (1, 1)), com Q = K = V = E:
+&emsp;Usando os vetores da Questão M17 (trem (1, 0), atraso (0, 1), plataforma (1, 1)), com Q = K = V = E:
 
 a) Calcule a matriz QKᵀ (3 × 3).
 b) Divida por √2 e aplique a softmax na linha do token "plataforma" (use e^0,71 ≈ 2,03 e e^1,41 ≈ 4,10).
@@ -1618,27 +1835,69 @@ c) Novo vetor = 0,25·(1, 0) + 0,25·(0, 1) + 0,50·(1, 1) = (0,25 + 0,50; 0,25 
 
 </details>
 
+### Discursiva 5 — Backpropagation completo (estilo Desafio 2)
+
+&emsp;Uma rede do robô tem uma entrada x, um neurônio oculto com ReLU e um neurônio de saída **linear**:
+
+- z_h = w1·x + b1, a_h = ReLU(z_h)
+- a = w2·a_h + b2
+- C = (a − y)²/2
+
+&emsp;Valores: x = 2, w1 = 0,5, b1 = 0, w2 = 3, b2 = −1, alvo y = 4, taxa η = 0,1.
+
+a) Faça o feedforward e calcule o custo.
+b) Calcule δ_out, ∂C/∂w2, ∂C/∂b2, δ_h, ∂C/∂w1 e ∂C/∂b1.
+c) Atualize os quatro parâmetros com um passo de gradiente descendente.
+d) Refaça o feedforward com os novos parâmetros. O custo diminuiu? O que isso diz sobre a taxa de aprendizagem?
+
+<details><summary>Ver resposta</summary>
+
+a) z_h = 0,5·2 + 0 = 1 → a_h = 1. a = 3·1 − 1 = **2**. C = (2 − 4)²/2 = **2**.
+
+b)
+- δ_out = a − y = 2 − 4 = **−2**
+- ∂C/∂w2 = δ_out·a_h = −2·1 = **−2**; ∂C/∂b2 = δ_out = **−2**
+- δ_h = δ_out·w2·ReLU′(z_h) = −2·3·1 = **−6**
+- ∂C/∂w1 = δ_h·x = −6·2 = **−12**; ∂C/∂b1 = δ_h = **−6**
+
+c)
+- w2 = 3 − 0,1·(−2) = **3,2**
+- b2 = −1 − 0,1·(−2) = **−0,8**
+- w1 = 0,5 − 0,1·(−12) = **1,7**
+- b1 = 0 − 0,1·(−6) = **0,6**
+
+Todos os gradientes são negativos, então todos os parâmetros **sobem** (a saída estava abaixo do alvo).
+
+d) z_h = 1,7·2 + 0,6 = 4 → a_h = 4. a = 3,2·4 − 0,8 = **12**. C = (12 − 4)²/2 = **32**. O custo **aumentou** de 2 para 32: a saída passou do alvo (de 2 para 12, quando o alvo era 4). A direção estava certa, mas o passo foi grande demais. Isso ilustra a afirmação da Questão M11: uma taxa de aprendizagem alta demais causa oscilação ou divergência. Com η = 0,01, a nova saída seria ≈ 2,95 e o custo cairia para ≈ 0,56.
+
+</details>
+
 ---
 
 # Gabarito rápido
 
 | Liderança | Negócios | Design | Matemática | Computação |
 |---|---|---|---|---|
-| L1 B | N1 C | D1 C | M1 B | C1 B · C16 A |
-| L2 C | N2 B | D2 C | M2 B | C2 B · C17 B |
-| L3 A | N3 C | D3 B | M3 B | C3 B · C18 B |
-| L4 C | N4 B | D4 C | M4 A | C4 C · C19 C |
-| L5 B | N5 C | D5 B | M5 C | C5 B · C20 C |
-| | N6 C | D6 B | M6 B | C6 B · C21 B |
-| | N7 C | D7 B | M7 C | C7 D · C22 B |
-| | N8 B | D8 B | M8 B | C8 B · C23 A |
-| | N9 C | D9 D | M9 C | C9 A · C24 B |
-| | N10 B | | M10 C | C10 C · C25 B |
-| | N11 B | | M11 B | C11 C · C26 B |
-| | N12 C | | M12 D | C12 B · C27 C |
-| | N13 C | | | C13 B · C28 B |
-| | N14 C | | | C14 A · C29 C |
-| | N15 B | | | C15 C |
+| L1 B | N1 C | D1 C | M1 C | C1 B · C16 A |
+| L2 C | N2 B | D2 C | M2 soma 2 | C2 B · C17 B |
+| L3 A | N3 C | D3 B | M3 C | C3 B · C18 B |
+| L4 C | N4 B | D4 C | M4 B | C4 C · C19 C |
+| L5 B | N5 C | D5 B | M5 soma 3 | C5 B · C20 C |
+|  | N6 C | D6 B | M6 A | C6 B · C21 B |
+|  | N7 C | D7 B | M7 E | C7 D · C22 B |
+|  | N8 B | D8 B | M8 A | C8 B · C23 A |
+|  | N9 C | D9 D | M9 E | C9 A · C24 B |
+|  | N10 B |  | M10 A | C10 C · C25 B |
+|  | N11 B |  | M11 C | C11 C · C26 B |
+|  | N12 C |  | M12 soma 5 | C12 B · C27 C |
+|  | N13 C |  | M13 A | C13 B · C28 B |
+|  | N14 C |  | M14 C | C14 A · C29 C |
+|  | N15 B |  | M15 E | C15 C |
+|  |  |  | M16 B |  |
+|  |  |  | M17 C |  |
+|  |  |  | M18 C |  |
+|  |  |  | M19 B |  |
+|  |  |  | M20 D |  |
 
 ---
 
@@ -1650,7 +1909,7 @@ c) Novo vetor = 0,25·(1, 0) + 0,25·(0, 1) + 0,50·(1, 1) = (0,25 + 0,50; 0,25 
 | Negócios: figital e omnichannel | Jornada do cliente, quadrantes phygital | Igual, com Verhoef, Lemon & Verhoef, Batat × Meira, LGPD | Alta chance de repetir |
 | Negócios: mercado e inovação | CAGR de AMRs, curva de adoção, abismo | Mercado de robôs (IFR), pre-mortem, Perez, Adner, Christensen, Norman & Verganti | Conteúdo novo: tipos de inovação e ecossistemas |
 | Design | Design System, DesignOps, carga cognitiva, acessibilidade | Confiança, takeover, statecharts, eHMI | **Mudou bastante:** priorize o material deste ano |
-| Matemática | Gradiente descendente, feedforward, dimensões, softmax na atenção | Igual, com mais detalhes de atenção e codificação posicional | Treine os cálculos sem calculadora |
+| Matemática | Gradiente descendente, feedforward, dimensões, softmax na atenção | Desafios 1 e 2: pesos e bias, ativações, Z = WX + B, regra da cadeia, deltas e passos de gradiente descendente; mais atenção e codificação posicional | Treine os cálculos sem calculadora e o formato soma dos desafios |
 | Computação: NLP | LSTM, FAISS, BERT | TF-IDF, Word2Vec, RNN/LSTM/GRU, Seq2Seq, Transformer, decoding | FAISS não aparece no material deste ano; TF-IDF e Word2Vec sim |
 | Computação: grafos | Dijkstra, BFS/DFS, representação, busca gulosa | Igual, mais Prim, heap e A* | Treine a execução passo a passo |
 | Computação: robótica | Não caiu | ROS 2, SLAM/AMCL, Nav2, pose, odometria, mapas, D* Lite, PRM/RRT | **Conteúdo novo:** deve aparecer na prova |
