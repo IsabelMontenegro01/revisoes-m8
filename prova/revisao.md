@@ -2,7 +2,7 @@
 
 &emsp; Este arquivo é um índice, com links diretos, dos materiais de estudo relevantes para a prova.
 
-&emsp;Para treinar, use o [simulado com 70 questões objetivas e 4 discursivas](questoes-estudo.md), no estilo da prova de 2025.
+&emsp;Para treinar, use o [simulado com 78 questões objetivas e 5 discursivas](questoes-estudo.md), no estilo da prova de 2025.
 
 ## 1. Computação
 
