@@ -2,6 +2,8 @@
 
 &emsp; Este arquivo é um índice, com links diretos, dos materiais de estudo relevantes para a prova.
 
+&emsp;Para treinar, use o [simulado com 70 questões objetivas e 4 discursivas](questoes-estudo.md), no estilo da prova de 2025.
+
 ## 1. Computação
 
 ### Fabi
@@ -49,13 +51,13 @@
 
 ## 3. Negócios
 
-[**1.** Mercado de Robôs Autônomos](../negocios/mercado_de_robos_autonomos.md) 
+[**1.** Mercado de Robôs Autônomos](../negocios/1mercado_de_robos_autonomos.md) 
 
-[**2.** Consumidor Figital e Omnichanel](../negocios/consumidor_figital_e_omnichannel.md) 
+[**2.** Consumidor Figital e Omnichanel](../negocios/2consumidor_figital_e_omnichannel.md) 
 
-[**3.** Economia de Inovação](../negocios/mercado_de_inovacao.md) 
+[**3.** Economia de Inovação](../negocios/3economia_de_inovacao.md) 
 
-[**4.** Tipos de Inovação](../negocios/tipos_de_inovação.md) 
+[**4.** Tipos de Inovação](../negocios/4tipos_de_inovacao.md) 
 
 ## 4. Design
 
