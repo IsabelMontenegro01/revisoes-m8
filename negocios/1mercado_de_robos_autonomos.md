@@ -134,67 +134,7 @@
 
 &emsp;Foi um teste real, com resultado morno.
 
-## 8. Método: o pre-mortem do negócio
-
-### 8.1 A lógica de Gary Klein
-
-&emsp;Proposto por Gary Klein (*Performing a Project Premortem*, Harvard Business Review, 2007), o pre-mortem parte de uma inversão: em vez de perguntar "o que pode dar errado?", assume-se que **já deu errado** e explica-se por quê. Declarar o fracasso como fato libera a crítica e combate o excesso de confiança no plano.
-
-### 8.2 Pós-morte versus pre-mortem
-
-| | Pós-morte | Pre-mortem |
-|---|---|---|
-| Quando | Depois do fracasso | Antes de começar |
-| O que faz | Explica o que deu errado quando já não dá para corrigir | Imagina o fracasso para corrigir o plano enquanto ainda é barato |
-| Ganho | — | **Crítica sem ameaça:** ninguém ataca a ideia do colega, todos explicam um fracasso que já aconteceu |
-
-### 8.3 O cenário de aplicação
-
-&emsp;Uma operadora de transporte metropolitano instalou robôs de orientação com IA generativa em suas estações. Estamos em 2030. O negócio não deu certo, o projeto foi cancelado e os robôs foram retirados.
-
-1. **O fato:** o fracasso não está em discussão; a tarefa é explicar por quê;
-2. **A lente:** cada grupo olha o fracasso pelos olhos de um passageiro específico;
-3. **A entrega:** as causas e uma proposta de valor redesenhada para um comprador exigente.
-
-### 8.4 Etapa 1: as seis lentes
-
-&emsp;Uma empresa costuma ter diferentes perfis de clientes, e o produto precisa contemplar essa diversidade. Os perfis de passageiro são:
-
-- idoso com pouca familiaridade digital;
-- turista estrangeiro que não fala português;
-- pessoa com deficiência visual;
-- trabalhador atrasado no horário de pico;
-- pai ou mãe com criança e carrinho;
-- passageiro que desconfia de tecnologia.
-
-### 8.5 Etapa 2: as cinco gavetas para organizar as causas
-
-| Gaveta | Pergunta | Exemplo |
-|---|---|---|
-| Experiência | O passageiro desistiu? | Não entendeu o sotaque, travou no ruído, criou fila (o que aconteceu com Olly) |
-| Confiança | Um erro viralizou? | Uma orientação errada, um vídeo do robô travado. Confiança perdida custa caro para voltar |
-| Operação | A estação não ajudou? | Bateria, manutenção, conectividade, informação de atraso que não chegou ao robô |
-| Negócio | A conta não fechou? | Custo por atendimento alto, ninguém dono do projeto, piloto que nunca virou operação |
-| Dados e regulação | O uso de dados é legal? | Gravar a voz de milhares de pessoas por dia tem regra (LGPD) |
-
-### 8.6 Etapa 3: o que cada grupo apresenta
-
-1. **As causas da morte:** as mais prováveis e graves, vistas pelos olhos do passageiro. Devem ser específicas, pois "falhou a tecnologia" não vale;
-2. **O que evitaria:** a proposta de valor redesenhada em uma frase: *"Para [passageiro], que precisa de [X], nosso robô [Y], diferente de [Z], porque [prova de confiança]."*;
-3. **Como evitaria:** uma decisão de projeto para cada causa, o que o robô passa a fazer ou deixa de fazer, incluindo quando chama um humano;
-4. **O sinal de alerta:** o indicador preditivo que avisaria, antes de 2028, que o fracasso estava chegando (sinal antecipado, não contagem de falhas).
-
-### 8.7 Etapa 4: debriefing
-
-&emsp;Saindo do papel de peritos, três perguntas consolidam o aprendizado:
-
-1. Que causa apareceu em quase todos os grupos? Era técnica ou de negócio?
-2. Que causa ninguém tinha considerado antes?
-3. Qual proposta redesenhada você compraria, se fosse a operadora? Por quê?
-
-&emsp;**Confiança não é atributo do robô. É uma decisão de quem compra e de quem usa.**
-
-## 9. Conceitos que você precisa dominar
+## 8. Conceitos que você precisa dominar
 
 - **Robô autônomo:** máquina que executa tarefas com pouca ou nenhuma intervenção humana, lidando com o ambiente.
 - **Robô de serviço profissional:** robô usado em atividades comerciais, como logística, hospitalidade e medicina.
@@ -209,7 +149,7 @@
 - **Pre-mortem:** método que assume o fracasso como fato para explicar as causas antes do projeto.
 - **Proposta de valor:** promessa de quem, que problema e por que é confiável.
 
-## 10. Resumo geral
+## 9. Resumo geral
 
 &emsp;Máquinas são melhores em volume de dados e repetição precisa; humanos seguem melhores em incerteza, criação, compreensão e cuidado. Quanto mais autônomo o robô, mais difícil rastrear quem responde pelo erro, e os testes tradicionais não cobrem um número praticamente infinito de situações.
 
