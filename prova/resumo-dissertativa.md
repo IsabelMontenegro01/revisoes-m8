@@ -1372,6 +1372,8 @@ Portanto, não podemos simplesmente utilizar uma rede que recebe uma palavra e p
 
 &emsp;Ela explora todos os vizinhos mais próximos antes de avançar para os mais distantes.
 
+![grafo](/src/grafo1.svg)
+
 **Passo 1:** começar em A
 &emsp;A é a origem. Marcamos A como visitado.
 
@@ -1535,9 +1537,11 @@ Portanto, não podemos simplesmente utilizar uma rede que recebe uma palavra e p
 2. O valor de cada pai deve ser menor ou igual aos valores de seus filhos.
 3. A árvore deve ser completa: os níveis são preenchidos da esquerda para a direita, sem deixar espaços no meio.
 
-##### 6.2 Heap binária
+#### 6.2 Heap binária
 
-###### Inserir um elemento
+##### Inserir um elemento
+
+![inicio](/src/inicio.svg)
 
 &emsp;Queremos inserir o número 3.
 
@@ -1546,6 +1550,11 @@ Portanto, não podemos simplesmente utilizar uma rede que recebe uma palavra e p
 &emsp;Uma heap precisa continuar sendo uma árvore completa. Por isso, não podemos simplesmente colocar o 3 em qualquer lugar.
 
 &emsp;A próxima posição livre é à direita do nó 4, no último nível.
+
+<div align="center">
+  <sub>Após inserir o 3</sub><br>
+  <img src="/src/passo1.svg"><br>
+</div>
 
 **Passo 2:** comparar o 3 com seu pai.
 
@@ -1557,6 +1566,11 @@ Portanto, não podemos simplesmente utilizar uma rede que recebe uma palavra e p
 
 &emsp;Então, trocamos os dois de posição.
 
+<div align="center">
+  <sub>Após a primeira troca</sub><br>
+  <img src="/src/passo2.svg"><br>
+</div>
+
 >Esse movimento é chamado de subir na heap (sift up ou heapify up).
 
 **Passo 3:** comparar o 3 novamente com seu novo pai.
@@ -1565,7 +1579,14 @@ Portanto, não podemos simplesmente utilizar uma rede que recebe uma palavra e p
 
 &emsp;Como 2 é menor que 3, a regra da min-heap está respeitada. Portanto, paramos.
 
-###### Remover o menor elemento
+<div align="center">
+  <sub>Resultado final</sub><br>
+  <img src="/src/final.svg"><br>
+</div>
+
+##### Remover o menor elemento
+
+![inicio](/src/inicio.svg)
 
 Queremos remover o menor elemento, que é o 2.
 
@@ -1575,21 +1596,25 @@ Queremos remover o menor elemento, que é o 2.
 
 &emsp;Então, pegamos o último elemento do vetor, que é o 7, e colocamos na raiz.
 
+<div align="center">
+  <sub>Após retirar o 2 e colocar o 7 na raiz</sub><br>
+  <img src="/src/r1.svg"><br>
+</div>
+
 >Esse movimento é chamado de descer na heap (sift down ou heapify down).
 
 **Passo 2:** comparar o 7 com seus filhos.
 
 &emsp;O 7 é maior que os dois. Portanto, precisamos trocá-lo com o menor dos filhos (4).
 
+<div align="center">
+  <sub>Após trocar 7 e 4</sub><br>
+  <img src="/src/r2.svg"><br>
+</div>
+
 **Passo 3:** verificar se precisamos continuar descendo.
 
 &emsp;O 7 agora não tem filhos. Portanto, não há mais nenhuma regra violada.
-
-###### Questão 1
-Temos uma min-heap [3, 5, 4, 9, 7]. Inserimos o número 2. Qual será o vetor final?
-
-###### Questão 2
-Temos uma min-heap [2, 5, 4, 9, 7]. Removemos o menor elemento. Qual será o vetor final?
 
 ---
 
@@ -1654,6 +1679,24 @@ Então:
 \[f(C)=7+5=12\]
 
 &emsp;Isso significa que, passando por C, o algoritmo estima que o custo total da rota será 12.
+
+#### 8. Funcionamento passo a passo
+
+**1. Inicialização**: Insere o nó inicial na lista `OPEN`.
+
+**2. Avaliação**: Calcula os valores de $g$, $h$ e $f$ dos nós candidatos.
+
+**3. Seleção**: Seleciona, entre todos os nós da `OPEN`, aquele que possui o menor valor de $f$.
+
+**4. Expansão**: Move o nó selecionado para `CLOSED`.
+
+**5. Análise de vizinhos**: Analisa seus vizinhos e calcula os custos dos novos caminhos.
+
+**6. Atualização**: Atualiza os custos quando encontra um caminho melhor para um nó já descoberto.
+
+**7. Repetição e reconstrução**: Repete o processo até alcançar o objetivo e reconstrói o caminho utilizando os nós predecessores.
+
+> A* escolhe o menor $f$ entre **todos** os candidatos da lista `OPEN`, e não apenas entre os vizinhos do nó atual.
 
 ## B.3 Mapa → grafo, custo e A* (Fabi, sprint 4)
 #### 1. Planejamento de caminhos: o que é o melhor caminho?
