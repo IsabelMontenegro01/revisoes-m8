@@ -47,7 +47,7 @@
 
 &emsp;Isso também é chamado de TF (Term Frequency) quando estamos considerando a contagem da palavra em cada texto.
 
-> &emsp;Limitação: BoW não considera a ordem das palavras.
+>Limitação: BoW não considera a ordem das palavras.
 
 ## A.2 TF-IDF
 &emsp;Técnica que atribui um peso para cada palavra de cada documento.
@@ -1357,42 +1357,61 @@ Portanto, não podemos simplesmente utilizar uma rede que recebe uma palavra e p
 ---
 # PARTE B: Caminhos (Murilo e Fabi)
 
-## B.1 BFS (para contrastar com Dijkstra)
-#### 1. BFS (Breadth-First Search): busca em largura
+## B.1 O problema: grafo, custo e grid
 
-**Analogia**
-**i)** Imagine que você joga uma pedra em um lago.
-**ii)** As ondas começam no ponto em que a pedra caiu e se espalham para todos os lados. Primeiro alcançam os lugares mais próximos, depois os mais distantes.
+&emsp;Um robô precisa sair de A e chegar a B em um ambiente com obstáculos. Há várias trajetórias possíveis, e qual é a "melhor" depende de **como definimos o custo do caminho**.
 
-&emsp;Ela explora todos os vizinhos mais próximos antes de avançar para os mais distantes.
+### Custo não é só distância
+
+&emsp;O **caminho ótimo** é o de **menor custo total**, e esse custo pode ser:
+
+- **Distância:** o menor trajeto físico.
+- **Tempo:** chegar o mais rápido possível.
+- **Função de custo:** combina distância, tempo, risco ou outros fatores.
+
+&emsp;Exemplo: a rota A tem 10 m, mas passa por uma região em que o robô precisa andar devagar. A rota B tem 12 m, mas permite andar mais rápido. Para minimizar distância, A é melhor. Para minimizar tempo, B pode ser melhor.
+
+&emsp;**Ponto importante:** o algoritmo pode continuar o mesmo. O que muda é **como atribuímos os custos** às arestas ou células.
+
+### Grafo ponderado
+
+&emsp;Os algoritmos desta parte trabalham sobre um grafo \(G=(V,E)\), em que \(V\) são os vértices (lugares) e \(E\) são as arestas (conexões). Cada aresta pode ter um **peso**: distância, tempo, custo ou acessibilidade.
+
+### Grid e custo por célula
+
+&emsp;Em um mapa em **grid**, o ambiente é dividido em células, e cada célula vira um vértice.
+
+| Tipo de célula | Custo |
+| :--- | :--- |
+| Livre | Custo normal de deslocamento |
+| Com maior dificuldade | Custo maior |
+| Obstáculo | **Infinito** (não pode ser atravessada) |
+
+&emsp;Assim, o algoritmo não procura apenas um caminho livre, mas o que **minimiza o custo acumulado**.
+
+---
+
+## B.2 BFS (Breadth-First Search): busca em largura
+
+&emsp;**Analogia:** imagine que você joga uma pedra em um lago. As ondas começam onde a pedra caiu e se espalham para todos os lados: primeiro alcançam os lugares mais próximos, depois os mais distantes.
+
+&emsp;A BFS explora todos os vizinhos mais próximos antes de avançar para os mais distantes.
 
 ![grafo](/src/grafo1.svg)
 
-**Passo 1:** começar em A
-&emsp;A é a origem. Marcamos A como visitado.
+**Passo 1:** começar em A. A é a origem e fica marcado como visitado.
 
-**Passo 2:** visitar os vizinhos de A
-&emsp;Os vizinhos são B e C.
+**Passo 2:** visitar os vizinhos de A: B e C. A já foi processado. B e C foram descobertos e esperam para ser processados.
 
-&emsp;Agora temos:
-- A: já foi processado.
-- B e C: foram descobertos e estão esperando para serem processados.
+**Passo 3:** processar B. Descobrimos D.
 
-**Passo 3:** processar B
-&emsp;Descobrimos os vizinhos de B que ainda não foram visitados: D.
+**Passo 4:** processar C. Descobrimos E.
 
-**Passo 4:** processar C
-&emsp;Descobrimos E.
+**Passo 5:** processar D. Encontramos F.
 
-**Passo 5:** processar D
-&emsp;Encontramos F.
+### Como o algoritmo faz isso: fila (FIFO)
 
-##### Como o algoritmo consegue fazer isso?
-&emsp;**Fila** (Queue)
-&emsp;Quem chega primeiro é atendido primeiro.
-&emsp;Quem chega depois fica atrás. **FIFO** (First In, First Out)
-
-&emsp;Na BFS:
+&emsp;Fila (queue): quem chega primeiro é atendido primeiro (**First In, First Out**).
 
 1. Colocamos a origem na fila.
 2. Retiramos o primeiro vértice.
@@ -1400,406 +1419,240 @@ Portanto, não podemos simplesmente utilizar uma rede que recebe uma palavra e p
 4. Colocamos esses vizinhos no final da fila.
 5. Repetimos até a fila acabar ou encontrarmos o destino.
 
-&emsp;Em grafos não ponderados, a BFS encontra o caminho com o menor número de arestas.
+### Limitação
 
-&emsp;Isso não significa que ela sempre encontre o caminho de menor tempo ou menor distância física.
+&emsp;Em grafos **não ponderados**, a BFS encontra o caminho com o **menor número de arestas**. Isso não significa menor tempo ou menor distância física: se uma aresta é uma viagem de 2 minutos e outra é de 30 minutos, contar arestas não basta. Para pesos diferentes, precisamos do Dijkstra.
 
-&emsp;Se uma aresta representar uma viagem de 2 minutos e outra representar uma viagem de 30 minutos, a quantidade de arestas não será suficiente para determinar o caminho mais rápido. Para considerar pesos diferentes, podemos precisar do Dijkstra.
+&emsp;**Resumo:** a BFS é ótima quando todas as arestas têm o mesmo custo.
 
-&emsp;BFS é ótima para encontrar o menor caminho em quantidade de arestas, quando todas as arestas têm o mesmo custo.
+---
 
-## B.2 Dijkstra, Prim, heap e A*
-### Algoritmos de otimização em grafos
+## B.3 Dijkstra
 
-#### 3. Dijkstra
+&emsp;Encontra o caminho de **menor custo** a partir de uma origem, considerando todos os caminhos possíveis de maneira organizada, sem testar todas as combinações. Ele usa **tudo o que já foi acumulado desde a origem**.
 
-&emsp;Encontra o caminho de menor custo, considerando todos os caminhos possíveis de maneira organizada, sem precisar testar todas as combinações.
+> Aceita apenas pesos **não negativos**.
 
-&emsp;Ele considera tudo o que já foi percorrido/acumulado desde a origem.
-
->Apenas pesos não negativos
-
-&emsp;Dijkstra utiliza três estruturas para controlar a busca.
+### Estruturas de controle
 
 **i. Vetor de distâncias `(dist)`**
 
-&emsp;Guarda o menor custo conhecido da origem até cada vértice.
-
-&emsp;No começo, sabemos que estamos na origem, mas ainda não conhecemos os custos dos outros caminhos.
-
-&emsp;Por isso, inicializamos assim:
+&emsp;Guarda o menor custo conhecido da origem até cada vértice. No começo, só sabemos que estamos na origem:
 
 | Vértice | Distância inicial |
 | :--- | :--- |
 | A (origem) | 0 |
-| B | ∞ |
-| C | ∞ |
-| D | ∞ |
-| E | ∞ |
-| F | ∞ |
+| B, C, D, E, F | ∞ |
 
 **ii. Vetor de antecessores `(ant)`**
 
-&emsp;Guarda de onde viemos para chegar a cada vértice pelo melhor caminho conhecido.
+&emsp;Guarda de onde viemos para chegar a cada vértice pelo melhor caminho conhecido. Por exemplo, se a melhor forma de chegar a C é passando por A: `ant[C] = A`. É ele que permite reconstruir o caminho no final.
 
-&emsp;Por exemplo, se descobrirmos que a melhor maneira de chegar a C é passando por A: 
-`ant[C] = A`
-
-**iii. Conjunto de vértices fechados (fechado)**
+**iii. Conjunto de vértices fechados `(fechado)`**
 
 &emsp;Controla quais vértices já tiveram sua menor distância confirmada.
 
-##### Relaxamento
-&emsp;Verificar se passar pelo vértice atual oferece um caminho mais barato até um vizinho do que o caminho que já conhecíamos.
+### As duas operações do algoritmo
 
-##### Por que o Dijkstra não aceita pesos negativos?
-&emsp;Imagine que o algoritmo já encontrou o menor caminho até um vértice e decidiu fechá-lo.
+1. **Escolher o próximo vértice:** seleciona o de menor distância acumulada entre os ainda não fechados.
+2. **Relaxamento:** verifica se passar por esse vértice oferece um caminho mais barato até um vizinho do que o já conhecido.
 
-&emsp;Mas, mais adiante, aparece uma aresta com peso negativo que reduz o custo de um caminho que passa por outro vértice.
+&emsp;As duas operações trabalham juntas a cada iteração.
 
-&emsp;Isso poderia significar que a distância que já considerávamos definitiva estava errada.
+### Por que não aceita pesos negativos?
 
-##### Implementação com heap binário
-&emsp;Agora imagine que temos milhares de vértices.
-
-&emsp;Em vez de procurar o menor valor percorrendo todos os vértices, podemos utilizar uma estrutura que mantém o menor elemento organizado para ser retirado primeiro.
-
-###### Resumo:
-&emsp;**Escolher o próximo vértice:** o algoritmo seleciona aquele que tem a menor distância acumulada entre os vértices ainda não fechados.
-
-&emsp;**Relaxar as arestas:** depois de selecionar esse vértice, o algoritmo verifica se passar por ele permite melhorar as distâncias dos vizinhos.
-
-&emsp;Essas duas operações trabalham juntas.
-
-#### 4. Prim 
-
-&emsp;Encontra uma forma de conectar todos os vértices de um grafo com o menor custo total possível.
-
-##### 4.1 Árvore geradora mínima (Minimum Spanning Tree, ou MST)
-
-&emsp;Precisa atender a três condições:
-
-1. Conectar todos os vértices: nenhum ponto pode ficar isolado.
-2. Não formar ciclos: não pode haver um caminho fechado desnecessário.
-3. Ter o menor custo total possível: a soma dos pesos das arestas deve ser mínima.
-
-&emsp;O algoritmo de Prim constrói a árvore geradora mínima aos poucos, começando por um **vértice qualquer.**
-
-&emsp;A cada etapa, ele escolhe a aresta de menor peso que conecta um vértice já incluído na árvore a um vértice que ainda está fora dela.
-
-&emsp;Prim não escolhe simplesmente a menor aresta do grafo inteiro. Ele escolhe a menor aresta que permite expandir a árvore atual sem criar um ciclo.
-
->Em um grafo conexo com \(V\) vértices, seleciona \(V-1\) arestas.
-
->Grafo convexo, não direcionado e ponderado.
-
-#### Comparação
-
-| Dijkstra | Prim |
-| :--- | :--- |
-| Menor custo de um caminho a partir de uma origem | Menor custo para conectar todos os vértices |
-| Soma dos pesos ao longo de cada caminho | Soma dos pesos das arestas escolhidas para conectar o grafo |
-| Mantém distâncias acumuladas a partir da origem | Expande uma árvore de vértices conectados |
-| Resultado: caminhos mínimos | Resultado: árvore geradora mínima |
+&emsp;Imagine que o algoritmo já encontrou o menor caminho até um vértice e o fechou. Se mais adiante aparecer uma aresta de peso negativo que reduz o custo de um caminho passando por outro vértice, a distância que considerávamos definitiva estava errada. Como vértices fechados não são reavaliados, o resultado fica incorreto.
 
 ---
 
-### Fila de prioridade e heap binária
+## B.4 Fila de prioridade e heap binária
 
-&emsp;Estruturas de dados que ajudam a executar algoritmos como Dijkstra e Prim com mais eficiência.
+&emsp;O problema de escolher "o vértice de menor distância" é que procurar manualmente o menor valor numa lista com milhares de vértices é custoso. Estas estruturas resolvem isso, e servem tanto ao Dijkstra quanto ao Prim e ao A\*.
 
-&emsp;O problema é ficar procurando manualmente o menor valor em uma lista com muitos vértices pode ser custoso.
+### Fila de prioridade
 
-#### 5. Fila de prioridade 
+&emsp;Estrutura em que cada elemento tem uma **prioridade**, e a remoção segue essa prioridade, não a ordem de chegada. Sai primeiro o de maior prioridade (conforme a regra escolhida).
 
-&emsp;Estrutura de dados em que cada elemento possui uma prioridade, e a remoção acontece de acordo com essa prioridade. Ela não segue necessariamente a ordem de chegada.
+### Heap binária
 
-&emsp;Sai primeiro o elemento que possui a maior prioridade (depende da regra escolhida).
+&emsp;Árvore binária que implementa a fila de prioridade de forma eficiente.
 
-#### 6. Heap binária
+**Min-heap:** o menor valor fica na raiz, tem maior prioridade e sai primeiro. Regras:
 
-&emsp;Estrutura de dados que permite implementar uma fila de prioridade de maneira eficiente.
+1. Cada nó tem, no máximo, dois filhos.
+2. O valor de cada pai é menor ou igual ao de seus filhos.
+3. A árvore é **completa**: os níveis são preenchidos da esquerda para a direita, sem espaços no meio.
 
-&emsp;Árvore binária que respeita algumas regras específicas.
-
-##### 6.1 Min-heap
-
-&emsp;O menor valor fica sempre na raiz, tem maior prioridade, sai primeiro.
-
-&emsp;Regras:
-1. Cada nó pode ter, no máximo, dois filhos.
-2. O valor de cada pai deve ser menor ou igual aos valores de seus filhos.
-3. A árvore deve ser completa: os níveis são preenchidos da esquerda para a direita, sem deixar espaços no meio.
-
-#### 6.2 Heap binária
-
-##### Inserir um elemento
+### Inserir um elemento
 
 ![inicio](/src/inicio.svg)
 
-&emsp;Queremos inserir o número 3.
+&emsp;Queremos inserir o 3.
 
-**Passo 1:** inserir na próxima posição disponível.
-
-&emsp;Uma heap precisa continuar sendo uma árvore completa. Por isso, não podemos simplesmente colocar o 3 em qualquer lugar.
-
-&emsp;A próxima posição livre é à direita do nó 4, no último nível.
+**Passo 1:** inserir na próxima posição disponível. A heap precisa continuar uma árvore completa, então o 3 não pode ir a qualquer lugar. A próxima posição livre é à direita do nó 4, no último nível.
 
 <div align="center">
   <sub>Após inserir o 3</sub><br>
   <img src="/src/passo1.svg"><br>
 </div>
 
-**Passo 2:** comparar o 3 com seu pai.
-
-&emsp;O pai do 3 é o 4.
-
-&emsp;Como estamos em uma min-heap, o pai precisa ser menor ou igual ao filho.
-
-&emsp;Mas temos 4 como pai e 3 como filho. A regra foi violada, porque 4 é maior que 3.
-
-&emsp;Então, trocamos os dois de posição.
+**Passo 2:** comparar o 3 com seu pai. O pai é o 4. Em uma min-heap o pai precisa ser menor ou igual ao filho, mas 4 > 3, então a regra foi violada. Trocamos os dois.
 
 <div align="center">
   <sub>Após a primeira troca</sub><br>
   <img src="/src/passo2.svg"><br>
 </div>
 
->Esse movimento é chamado de subir na heap (sift up ou heapify up).
+> Esse movimento é chamado de **subir na heap** (sift up / heapify up).
 
-**Passo 3:** comparar o 3 novamente com seu novo pai.
-
-&emsp;Agora o 3 está na posição em que antes estava o 4. Seu pai é o 2.
-
-&emsp;Como 2 é menor que 3, a regra da min-heap está respeitada. Portanto, paramos.
+**Passo 3:** comparar o 3 com o novo pai. Agora o pai é o 2. Como 2 < 3, a regra está respeitada e paramos.
 
 <div align="center">
   <sub>Resultado final</sub><br>
   <img src="/src/final.svg"><br>
 </div>
 
-##### Remover o menor elemento
+### Remover o menor elemento
 
 ![inicio](/src/inicio.svg)
 
-Queremos remover o menor elemento, que é o 2.
+&emsp;Queremos remover o menor elemento, que é o 2.
 
-**Passo 1:** retirar a raiz.
-
-&emsp;O 2 é removido. Mas não podemos deixar a raiz vazia, porque a árvore precisa continuar completa.
-
-&emsp;Então, pegamos o último elemento do vetor, que é o 7, e colocamos na raiz.
+**Passo 1:** retirar a raiz. Não podemos deixar a raiz vazia, porque a árvore precisa continuar completa. Pegamos o **último elemento** do vetor (o 7) e o colocamos na raiz.
 
 <div align="center">
   <sub>Após retirar o 2 e colocar o 7 na raiz</sub><br>
   <img src="/src/r1.svg"><br>
 </div>
 
->Esse movimento é chamado de descer na heap (sift down ou heapify down).
+> Esse movimento é chamado de **descer na heap** (sift down / heapify down).
 
-**Passo 2:** comparar o 7 com seus filhos.
-
-&emsp;O 7 é maior que os dois. Portanto, precisamos trocá-lo com o menor dos filhos (4).
+**Passo 2:** comparar o 7 com seus filhos. O 7 é maior que os dois, então trocamos com o **menor** dos filhos (o 4).
 
 <div align="center">
   <sub>Após trocar 7 e 4</sub><br>
   <img src="/src/r2.svg"><br>
 </div>
 
-**Passo 3:** verificar se precisamos continuar descendo.
-
-&emsp;O 7 agora não tem filhos. Portanto, não há mais nenhuma regra violada.
+**Passo 3:** verificar se precisa continuar descendo. O 7 agora não tem filhos, então não há mais regra violada.
 
 ---
 
-### A*
+## B.5 Heurística e A\*
 
-&emsp;Algoritmo de busca de caminhos. Seu objetivo é encontrar a rota de menor custo entre um ponto de partida e um destino.
+### O que é uma heurística?
 
-&emsp;Imagine que você está em uma estação da CPTM e quer chegar a outra. Existem vários caminhos possíveis, mas você não quer simplesmente explorar todos eles. Quer encontrar um caminho eficiente até o destino.
+&emsp;Uma **heurística** \(h(n)\) é uma função que **estima o custo restante** até o objetivo, guiando a busca para a direção mais promissora.
 
-&emsp;É justamente isso que o A* tenta fazer: além de considerar o custo que você já percorreu, **ele estima o quanto ainda falta para chegar ao destino.**
+- Não precisa ser o custo real. É uma estimativa.
+- No ponto final, \(h = 0\): se já estamos no destino, não falta nada.
+- Uma heurística é **admissível** quando **nunca superestima** o custo real mínimo restante. Essa é a propriedade-chave: com ela, o A\* encontra a solução ótima (desde que as demais condições do algoritmo sejam respeitadas).
 
-**Dijkstra:** considera o custo acumulado desde a origem.
-
-<b>A*:</b> considera o custo acumulado desde a origem e uma estimativa do custo restante até o destino.
-
-#### 7. Função \(f(n)\)
+### A função \(f(n)\)
 
 \[\boxed{f(n)=g(n)+h(n)}\]
 
-&emsp;Cada parte representa uma informação:
+- \(g(n)\): custo **real** acumulado da origem até o nó atual.
+- \(h(n)\): custo **estimado** do nó atual até o destino.
+- \(f(n)\): custo estimado **total** do caminho passando por esse nó.
 
-- \(g(n)\): custo real acumulado da origem até o nó atual.
-- \(h(n)\): estimativa do custo do nó atual até o destino.
-- \(f(n)\): custo estimado total do caminho, passando pelo nó atual.
+&emsp;**Exemplo de \(g\), \(h\) e \(f\):** saindo da estação A, passando por B até C (A→B custa 3 e B→C custa 4):
 
-Vamos entender cada uma.
+\[g(C)=3+4=7\qquad h(C)=5\qquad f(C)=7+5=12\]
 
-##### 7.1. Custo acumulado: \(g(n)\)
+&emsp;**Exemplo de escolha:** a célula A já percorreu 5 m e estima faltar 8 m, logo \(f(A)=13\). A célula B já percorreu 7 m e estima faltar 3 m, logo \(f(B)=10\). O A\* prioriza **B**, porque tem o menor custo total estimado. Ele não escolhe só pelo que falta, mas pelo que já percorreu **e** pelo que ainda estima percorrer.
 
-&emsp;É o custo que você já percorreu para chegar até determinado ponto.
+### Passo a passo
 
-&emsp;Imagine que você saiu da estação A e chegou à estação C, passando por B:
+1. **Inicialização:** insere o nó inicial na lista `OPEN`.
+2. **Avaliação:** calcula \(g\), \(h\) e \(f\) dos nós candidatos.
+3. **Seleção:** escolhe, entre **todos** os nós da `OPEN`, o de menor \(f\) (e não apenas entre os vizinhos do nó atual). Aqui entra a fila de prioridade.
+4. **Expansão:** move o nó selecionado para `CLOSED`.
+5. **Análise de vizinhos:** calcula os custos dos novos caminhos.
+6. **Atualização:** atualiza os custos quando encontra um caminho melhor para um nó já descoberto.
+7. **Repetição e reconstrução:** repete até alcançar o objetivo e reconstrói o caminho pelos predecessores.
 
-- A → B: custo 3.
-- B → C: custo 4.
+### Dijkstra × Busca gulosa × A\*
 
-Então:
-\[g(C)=3+4=7\]
+&emsp;Os três são a mesma ideia de busca; o que muda é **quanta informação cada um usa** para escolher o próximo nó.
 
-&emsp;Você já gastou 7 unidades de custo para chegar a C.
+| Algoritmo | Usa | Ignora |
+| :--- | :--- | :--- |
+| **Dijkstra** | Só o custo já percorrido, \(g(n)\) | A direção do destino |
+| **Busca gulosa** (Greedy Best-First) | Só a estimativa até o destino, \(h(n)\) | Quanto custou chegar até ali |
+| **A\*** | Os dois: \(f(n)=g(n)+h(n)\) | Nada |
 
-##### 7.2. Heurística: \(h(n)\)
+&emsp;Por isso o Dijkstra é o A\* com \(h=0\): explora em todas as direções. O A\* usa a heurística para evitar regiões que parecem não levar ao destino.
 
-&emsp;É uma estimativa de quanto ainda falta para chegar ao destino.
+> **Analogia:** você está em uma estação da CPTM e quer chegar a outra. Em vez de explorar todos os caminhos, o A\* considera o que você já percorreu **e** estima o quanto ainda falta.
 
-&emsp;Imagine que seu destino é D. Você está na estação C e estima que ainda faltam 5 unidades de custo para chegar até lá.
+---
 
-Então: 
-\[h(C)=5\]
+## B.6 Prim e árvore geradora mínima
 
->Atenção: esse valor não precisa ser o custo real do caminho. É uma estimativa utilizada para orientar a busca.
+&emsp;O Prim resolve um problema diferente: conectar **todos** os vértices de um grafo com o menor custo total.
 
->A heurística no ponto final é zero porque, quando já estamos no destino, não falta nada para chegar até ele.
+### Árvore geradora mínima (MST: Minimum Spanning Tree)
 
->Heurística admissível **nunca superestima** o custo real mínimo restante.
+&emsp;Precisa atender a três condições:
 
-##### 7.3. Custo estimado total: \(f(n)\)
+1. **Conectar todos os vértices:** nenhum ponto fica isolado.
+2. **Não formar ciclos:** sem caminhos fechados desnecessários.
+3. **Menor custo total possível:** a soma dos pesos das arestas é mínima.
 
-&emsp;Agora basta somar os dois valores:
+### Como o Prim funciona
 
-\[f(C)=g(C)+h(C)\]
-\[f(C)=7+5=12\]
+&emsp;Constrói a MST aos poucos, começando por **um vértice qualquer**. A cada etapa, escolhe a aresta de menor peso que liga um vértice **já incluído** a um vértice **ainda fora** da árvore.
 
-&emsp;Isso significa que, passando por C, o algoritmo estima que o custo total da rota será 12.
+&emsp;Ele **não** escolhe simplesmente a menor aresta do grafo inteiro, e sim a menor que expande a árvore atual sem criar ciclo. A fila de prioridade (heap) também é usada aqui.
 
-#### 8. Funcionamento passo a passo
+> Funciona em grafo **conexo, não direcionado e ponderado**. Em um grafo conexo com \(V\) vértices, seleciona \(V-1\) arestas.
 
-**1. Inicialização**: Insere o nó inicial na lista `OPEN`.
+### Dijkstra × Prim
 
-**2. Avaliação**: Calcula os valores de $g$, $h$ e $f$ dos nós candidatos.
+| Dijkstra | Prim |
+| :--- | :--- |
+| Menor custo de um caminho a partir de uma origem | Menor custo para conectar todos os vértices |
+| Soma dos pesos **ao longo de cada caminho** | Soma dos pesos das **arestas escolhidas** para conectar o grafo |
+| Mantém distâncias acumuladas a partir da origem | Expande uma árvore de vértices conectados |
+| Resultado: caminhos mínimos | Resultado: árvore geradora mínima |
 
-**3. Seleção**: Seleciona, entre todos os nós da `OPEN`, aquele que possui o menor valor de $f$.
+---
 
-**4. Expansão**: Move o nó selecionado para `CLOSED`.
+## B.7 Transformada de distância
 
-**5. Análise de vizinhos**: Analisa seus vizinhos e calcula os custos dos novos caminhos.
+&emsp;Em vez de planejar para um único ponto inicial, a transformada calcula a distância de **todas as células livres até o objetivo**, gerando um **campo de distâncias** que serve para qualquer posição de partida.
 
-**6. Atualização**: Atualiza os custos quando encontra um caminho melhor para um nó já descoberto.
+### Como funciona
 
-**7. Repetição e reconstrução**: Repete o processo até alcançar o objetivo e reconstrói o caminho utilizando os nós predecessores.
+1. Começa pelo objetivo (por exemplo, a saída de uma estação).
+2. Calcula a distância das células vizinhas até ele.
+3. Propaga os valores pelo grid.
+4. Cada célula livre passa a guardar uma estimativa da distância até o objetivo.
+5. O robô segue na direção das células com valores cada vez menores (**gradiente descendente** do campo).
 
-> A* escolhe o menor $f$ entre **todos** os candidatos da lista `OPEN`, e não apenas entre os vizinhos do nó atual.
-
-## B.3 Mapa → grafo, custo e A* (Fabi, sprint 4)
-#### 1. Planejamento de caminhos: o que é o melhor caminho?
-
-&emsp;Um robô precisa sair de um ponto A e chegar a um ponto B em um ambiente com obstáculos. Há várias trajetórias possíveis, e qual delas é a "melhor" depende de **como definimos o custo do caminho**.
-
-##### 1.1 Distância ou tempo?
-
-&emsp;O **caminho ótimo** é o de **menor custo total**, mas esse custo não precisa ser a distância física:
-
-- **Menor distância:** percorrer o menor trajeto possível;
-- **Menor tempo:** chegar ao destino o mais rápido possível;
-- **Menor custo:** minimizar uma função de custo que pode combinar distância, tempo, risco ou outros fatores.
-
-&emsp;Exemplo: a **rota A** tem 10 m, mas passa por uma região em que o robô precisa andar devagar; a **rota B** tem 12 m, mas permite andar mais rápido. Para minimizar distância, A é melhor; para minimizar tempo, B pode ser melhor.
-
-&emsp;**O ponto importante:** o algoritmo pode continuar o mesmo. O que muda é **como atribuímos os custos** às células ou arestas.
-
-##### 1.2 Grid e custo por célula
-
-&emsp;Em um mapa em **grid**, o ambiente é dividido em células, livres ou ocupadas por obstáculos. Cada célula ou movimento recebe um custo:
-
-| Tipo de célula | Custo |
-|---|---|
-| Livre | Custo normal de deslocamento |
-| Com maior dificuldade | Custo maior |
-| Obstáculo | **Infinito** (não pode ser atravessada) |
-
-&emsp;Assim, o algoritmo não procura apenas um caminho livre, mas o que **minimiza o custo acumulado**.
-
-#### 2. Transformada de distância
-
-&emsp;A **transformada de distância** calcula a distância de **todas as células livres até o objetivo**. Em vez de planejar para um único ponto inicial, ela gera um **campo de distâncias** que serve para qualquer posição de partida.
-
-##### 2.1 Como funciona?
-
-1. Começa pelo objetivo (por exemplo, a saída de uma estação);
-2. Calcula a distância das células vizinhas até ele;
-3. Propaga os valores pelo grid;
-4. Cada célula livre passa a guardar uma estimativa da distância até o objetivo;
-5. O robô segue na direção das células com valores cada vez menores.
-
-&emsp;Ou seja, o robô segue o **gradiente descendente** do campo de distâncias: a cada passo, vai para uma região que o aproxima do objetivo.
-
-##### 2.2 Diferença entre L1 e L2
+### L1 × L2
 
 | Distância | Fórmula | Como se move | Analogia |
-|---|---|---|---|
-| **L1 (Manhattan)** | \|x₂ − x₁\| + \|y₂ − y₁\| | Só horizontal e vertical, sem diagonais | Andar pelas quadras de uma cidade |
+| :--- | :--- | :--- | :--- |
+| **L1 (Manhattan)** | \|x₂ − x₁\| + \|y₂ − y₁\| | Só horizontal e vertical | Andar pelas quadras de uma cidade |
 | **L2 (Euclidiana)** | √((x₂ − x₁)² + (y₂ − y₁)²) | Linha reta, permite diagonais | Distância "em linha reta" |
 
 &emsp;Na simulação, a **L1 encontrou 26,0 m** e a **L2 encontrou 20,7 m**: a L2 achou um caminho menor porque permite diagonais.
 
-&emsp;**Atenção:** a transformada calcula valores para **todas** as células do grid. É útil quando queremos distâncias para várias posições iniciais, mas pode exigir bastante processamento.
-
-#### 3. Algoritmo A\*
-
-&emsp;O **A\*** é um algoritmo de busca que encontra o caminho de menor custo entre um início e um objetivo. Sua marca é usar uma **heurística** para orientar a busca, evitando explorar regiões que parecem não levar ao destino.
-
-##### 3.1 Como funciona?
-
-&emsp;O A\* avalia cada nó com:
-
-**f(n) = g(n) + h(n)**
-
-- **g(n):** custo real acumulado do início até o nó atual;
-- **h(n):** estimativa do custo que falta até o objetivo;
-- **f(n):** estimativa do custo total do caminho passando por esse nó.
-
-&emsp;**Exemplo intuitivo:** a célula A já percorreu 5 m e estima faltar 8 m, logo **f(A) = 13**; a célula B já percorreu 7 m e estima faltar 3 m, logo **f(B) = 10**. O A\* prioriza **B**, pois tem o menor custo total estimado.
-
-&emsp;Ele não escolhe só pelo que falta: considera **o que já percorreu e o que ainda estima percorrer**.
-
-##### 3.2 O que é a heurística?
-
-&emsp;A **heurística** é uma função que estima o custo restante até o objetivo, guiando a busca para a direção mais promissora.
-
-&emsp;A propriedade-chave é a **admissibilidade**: a heurística **não pode superestimar** o custo real mínimo que falta. Isso permite ao A\* encontrar a solução ótima, desde que as demais condições do algoritmo sejam respeitadas.
-
-##### 3.3 A\* e transformada de distância
+### Transformada de distância × A\*
 
 | Transformada de distância | A\* |
-|---|---|
-| Calcula distâncias para todas as células livres | Explora só as células necessárias para achar uma rota |
-| Pode ser reutilizada por diferentes pontos iniciais | A busca é direcionada a um objetivo |
-| Percorre o grid inteiro | Usa heurística para orientar a exploração |
+| :--- | :--- |
+| Calcula distâncias para **todas** as células livres | Explora só as células necessárias para achar **uma** rota |
+| Reutilizável por diferentes pontos iniciais | Busca direcionada a um objetivo |
+| Percorre o grid inteiro (pode exigir muito processamento) | Usa heurística para orientar a exploração |
 
-&emsp;Na simulação, o A\* encontrou o **mesmo custo ótimo da L2 (20,7 m)**, mas expandiu apenas **150 das 870 células livres**. Essa é a vantagem da heurística: evitar explorar boa parte do grid.
+&emsp;Na simulação, o A\* encontrou o **mesmo custo ótimo da L2 (20,7 m)**, mas expandiu apenas **150 das 870 células livres**. Essa é a vantagem da heurística.
 
 &emsp;**Para guardar:** a transformada calcula um **campo de distâncias** para o mapa; o A\* procura **uma rota específica** de forma direcionada.
 
-## B.4 Mapas, distance transform e A* (Fabi, sprint 3)
-##### A*, Dijkstra e busca gulosa
-
-###### O que é uma heurística?
-
-&emsp;Uma heurística é uma função que estima o custo restante até o objetivo.
-
-&emsp;Uma heurística é **admissível** quando nunca superestima o custo real mínimo que falta para chegar ao destino.
-
-###### Busca gulosa (Greedy Best-First Search)
-
-&emsp;A busca gulosa considera apenas a estimativa de distância até o destino
-
-&emsp;Ela ignora quanto custou chegar até aquele nó.
-
-###### Dijkstra
-
-&emsp;Considera apenas o custo já percorrido
+> **Cuidado:** na Parte C (mapas), a "distance transform" aparece com outro sentido, a distância de cada célula até o **obstáculo** mais próximo. Aqui ela mede a distância até o **objetivo**.
 
 ---
 # PARTE C: Navegação e decisões de projeto (Fabi)
@@ -2489,7 +2342,7 @@ graph LR
 
 &emsp;Compare com um robô diferencial real (TurtleBot): ele só anda para a frente no próprio eixo X, e para ir para a esquerda precisa **girar primeiro** (restrição não holonômica). No labirinto essa restrição não existe: o robô se move lateralmente direto.
 
-> Convenção do grid: (linha, coluna), com "up" = linha − 1. Não é a convenção REP 103 do ROS (X frente, Y esquerda, Z cima).
+>Convenção do grid: (linha, coluna), com "up" = linha − 1. Não é a convenção REP 103 do ROS (X frente, Y esquerda, Z cima).
 
 ##### 2.2. Posição inicial e final — Parte 1
 
@@ -2681,28 +2534,6 @@ graph TD
 | **Comparar meu mapa com o real** | Referenciais diferentes (o meu começa em (0,0), o real em (1,1)) | Translação pela posição inicial real |
 | **`colcon build` falhou** | O gerador de interfaces do ROS (`rosidl`) não aceita **espaço/acento** no caminho ("Área de trabalho") | Mover o workspace para `~/ponderada-m8-labirinto` |
 | **Demonstração instantânea** | Sem pausa entre comandos, o robô "teleporta" na tela | Opções `--delay` e `--replay-delay` |
-
-#### 7. Ligação com as aulas
-
-1. **Estimar a própria pose** (aula 3) → odometria discreta na parte 2, origem (0,0).
-
-   ↓
-
-2. **Representar o ambiente** (aula 4) → occupancy grid com livre/ocupado/desconhecido.
-
-   ↓
-
-3. **Avaliar obstáculos** → paredes fora do grafo; alvo intransponível na exploração.
-
-   ↓
-
-4. **Planejar o caminho** → A* (Manhattan) sobre o grafo do grid.
-
-   ↓
-
-5. **Executar e acompanhar** → um `/move_command` por passo, conferindo `success` e `robot_pos`.
-
-&emsp;Tudo isso comunicado pelo **ROS 2**: tópico para sensores, serviços para comandos, DDS por baixo.
 
 #### Resumo
 
