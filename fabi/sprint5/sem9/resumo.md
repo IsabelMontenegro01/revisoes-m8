@@ -150,4 +150,16 @@
 
 ---
 
-# Filtro de partículas
+# Filtro de partículas e AMCL
+
+A principal ideia é: em vez de manter uma única hipótese de pose e sua incerteza, o filtro de partículas mantém várias hipóteses simultaneamente.
+
+Isso é especialmente útil quando o robô não sabe onde está ou quando o ambiente possui regiões muito semelhantes.
+
+## 1. Localização de Monte Carlo (MCL)
+
+É um método que utiliza amostras aleatórias para estimar a pose do robô em um mapa conhecido.
+
+### 1.1 O que é uma partícula?
+
+Uma partícula representa uma hipótese de pose.
