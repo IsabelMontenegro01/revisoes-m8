@@ -401,7 +401,7 @@
 
 &emsp;**Exemplo:** em avaliações de uma cafeteria, a palavra *"café"* aparece em quase todos os textos (baixo IDF, pouco poder de diferenciação), enquanto *"canela"* aparece em poucas avaliações (alto IDF, alto poder de diferenciação).
 
-&emsp;O **TF-IDF** combina ambas as medidas: uma palavra recebe peso alto quando aparece frequentemente no documento analisado e é relativamente rara no restante do corpus.
+&emsp;O **TF-IDF** combina ambas as medidas: uma palavra recebe *peso alto quando aparece frequentemente no documento analisado e é relativamente rara no restante do corpus*.
 
 ### Similaridade de Cosseno
 
