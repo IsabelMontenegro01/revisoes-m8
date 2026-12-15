@@ -237,7 +237,9 @@
 
 &emsp;Depois, os pesos são normalizados para que a soma de todos seja igual a 1:
 
-\[\sum_^w_i=1\]
+\[
+\sum_^w_i=1
+\]
 
 &emsp;Assim, eles podem ser interpretados como probabilidades relativas e utilizados na reamostragem.
 
