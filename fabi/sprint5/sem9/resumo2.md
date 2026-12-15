@@ -20,7 +20,7 @@
 
 &emsp;É aqui que entra o ganho de Kalman: ele determina quanto a estimativa deve ser corrigida com base na confiança que o filtro tem em cada informação. Depois da correção, o EKF atualiza tanto a pose quanto sua covariância.
 
-&emsp;Existe, porém, uma dificuldade: o movimento de um robô é não linear. Por exemplo, para calcular seu deslocamento, precisamos utilizar seno e cosseno da orientação. O Filtro de Kalman tradicional trabalha com modelos lineares, então não consegue lidar diretamente com esse comportamento. O EKF resolve isso utilizando as **jacobianas**, que representam como pequenas variações nas entradas afetam as saídas de um modelo. Elas permitem aproximar localmente o comportamento das funções não lineares, utilizando uma aproximação de primeira ordem da série de Taylor.
+&emsp;Existe, porém, uma dificuldade: o movimento de um robô é não linear. Por exemplo, para calcular seu deslocamento, precisamos utilizar seno e cosseno da orientação. O Filtro de Kalman tradicional (KF) trabalha com modelos lineares, então não consegue lidar diretamente com esse comportamento. O EKF (Filtro de Kalman Estendido) resolve isso utilizando as **jacobianas**, que representam como pequenas variações nas entradas afetam as saídas de um modelo. Elas permitem aproximar localmente o comportamento das funções não lineares, utilizando uma aproximação de primeira ordem da série de Taylor.
 
 &emsp;Assim, o EKF consegue trabalhar com modelos não lineares, mantendo uma representação Gaussiana da incerteza.
 
