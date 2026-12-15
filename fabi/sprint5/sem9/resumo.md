@@ -152,14 +152,123 @@
 
 # Filtro de partículas e AMCL
 
-A principal ideia é: em vez de manter uma única hipótese de pose e sua incerteza, o filtro de partículas mantém várias hipóteses simultaneamente.
+&emsp;A principal ideia é: em vez de manter uma única hipótese de pose e sua incerteza, o filtro de partículas mantém várias hipóteses simultaneamente.
 
-Isso é especialmente útil quando o robô não sabe onde está ou quando o ambiente possui regiões muito semelhantes.
+&emsp;Isso é especialmente útil quando o robô não sabe onde está ou quando o ambiente possui regiões muito semelhantes.
 
 ## 1. Localização de Monte Carlo (MCL)
 
-É um método que utiliza amostras aleatórias para estimar a pose do robô em um mapa conhecido.
+&emsp;É um método que utiliza amostras aleatórias para estimar a pose do robô em um mapa conhecido.
 
 ### 1.1 O que é uma partícula?
 
-Uma partícula representa uma hipótese de pose.
+&emsp;Uma partícula representa uma hipótese de pose, cada partícula possui um peso.
+
+&emsp;O peso indica o quanto aquela hipótese é compatível com as informações disponíveis.
+
+&emsp;O conjunto de partículas aproxima a distribuição de probabilidade da pose do robô.
+
+### 1.2 O que significa Monte Carlo?
+
+&emsp;É utilizar amostras aleatórias para aproximar uma distribuição.
+
+&emsp;Em vez de representar matematicamente todas as posições possíveis do robô, o sistema utiliza um conjunto finito de partículas.
+
+## 2. Ciclo do filtro de partículas
+
+1. **Inicializar**
+   Criar partículas, ou seja, hipóteses de onde o robô pode estar.
+
+2. **Predizer**
+   Atualizar as partículas considerando o movimento do robô e os ruídos.
+
+3. **Ponderar**
+   Avaliar a compatibilidade de cada partícula com as medições dos sensores.
+
+4. **Reamostrar**
+   Selecionar partículas de acordo com seus pesos, dando mais cópias às hipóteses favorecidas.
+
+## 2.1 Inicialização global × local
+
+&emsp;Existem duas formas apresentadas na aula:
+
+- Global: partículas são distribuídas pelo espaço livre do mapa, com diferentes orientações. É útil quando a posição inicial é desconhecida.
+
+- Local: partículas são concentradas perto de uma pose inicial aproximada, considerando a incerteza fornecida.
+
+## 3. Modelo de movimento: predição
+
+&emsp;Quando o robô se movimenta, cada partícula precisa ser atualizada.
+
+&emsp;Predição probabilística.
+
+&emsp;O filtro propaga cada partícula utilizando a odometria, mas adiciona ruídos ao movimento. Por quê?
+
+&emsp;Porque a odometria não é perfeita. Se o robô acredita que avançou 2 metros, ele não tem certeza de que avançou exatamente essa distância.
+
+>Quanto maior o ruído, maior a dispersão das partículas após o movimento.
+
+## 4. Modelo de medição: comparar com o mapa
+
+&emsp;Depois da predição, o filtro precisa descobrir quais partículas representam posições mais compatíveis com o ambiente.
+
+&emsp;Para isso, compara as medições do sensor com o mapa conhecido.
+
+&emsp;Dois modelos:
+
+### 4.1 Beam Model
+
+&emsp;Compara a distância observada por um raio do sensor com a distância esperada pela geometria do mapa.
+
+### 4.2 Likelihood Field
+
+&emsp;Nesse modelo, o filtro transforma os pontos finais dos raios do LiDAR para o referencial do mapa e verifica a distância desses pontos até o obstáculo conhecido mais próximo.
+
+## 5. Ponderação e normalização dos pesos
+
+&emsp;Ponderação atualiza o peso de cada hipótese conforme a compatibilidade com as medições.
+
+## 6. Reamostragem: hipóteses mais fortes ganham cópias
+
+&emsp;Após a ponderação, o filtro pode realizar a reamostragem.
+
+&emsp;A ideia é gerar uma nova população de partículas, selecionando as anteriores de acordo com seus pesos.
+
+&emsp;Reamostragem repetida pode ser prejudicial porque pode eliminar hipóteses raras e reduzir a diversidade, concentrando a população em poucas partículas.
+
+## 7. Degeneração e número efetivo de partículas
+
+&emsp;Poucas partículas concentram praticamente toda a importância. perda de diversidade.
+
+## 8. O problema do robô sequestrado
+
+&emsp;Imagine que o filtro já convergiu e acredita que o robô está no corredor oeste.
+
+&emsp;De repente, alguém transporta o robô para o corredor leste, mas o sistema não recebe uma atualização correspondente da odometria.
+
+&emsp;O que acontece?
+1. As partículas continuam concentradas no corredor oeste.
+2. A posição real do robô passa a ser o corredor leste.
+3. As hipóteses deixam de representar a pose verdadeira.
+4. As medições do LiDAR começam a ser incompatíveis com as partículas existentes.
+
+&emsp;Como tentar recuperar?
+- Detectar incompatibilidade entre as observações e as hipóteses.
+- Injetar partículas aleatórias no espaço livre.
+- Reinicializar globalmente a localização.
+- Coletar novas observações que ajudem a distinguir as regiões.
+- Utilizar uma referência externa adicional, quando disponível.
+
+*Por que o filtro não consegue necessariamente recuperar a localização após o robô ser sequestrado?*
+
+<details><summary>Resposta</summary>
+
+Porque, se nenhuma partícula representa a nova pose real, a ponderação e a reamostragem não conseguem criar essa hipótese. É necessário introduzir novas partículas ou reinicializar a localização.
+
+</details>
+
+## 9. AMCL: o que significa Adaptive?
+
+&emsp;AMCL adapta a quantidade de partículas utilizando o mecanismo chamado KLD-sampling, buscando equilibrar a qualidade da representação e o custo computacional.
+
+&emsp;O AMCL corrige a posição estimada do robô em relação ao mapa, enquanto a odometria ou o EKF fornece o movimento local contínuo.
