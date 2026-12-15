@@ -70,7 +70,7 @@
 
 &emsp;Calcula a distância de cada célula livre até o obstáculo mais próximo (para segurança) ou a distância de todas as células livres até o objetivo (para navegação), de acordo com uma métrica escolhida.
 
-### Como funciona (campo de distâncias até o objetivo)?
+### 2.1 Como funciona (campo de distâncias até o objetivo)?
 
 **1. Inicialização no alvo**
 
@@ -102,7 +102,7 @@
 
 &emsp;**Vantagem:** o mapa de distâncias calculado pode ser reutilizado para diferentes pontos iniciais sem necessidade de recálculo.
 
-### Métricas de distância
+### 2.2 Métricas de distância
 
 - **Distância Manhattan ($L_1$):** calcula a distância entre dois pontos considerando apenas deslocamentos horizontais e verticais.
 - **Distância Euclidiana ($L_2$):** calcula a distância em linha reta entre dois pontos.
@@ -147,7 +147,7 @@
 - **Open Set (aberto):** nós descobertos, mas ainda não expandidos.
 - **Closed Set (fechado):** nós que já foram expandidos.
 
-### Funcionamento passo a passo
+### 7.1 Funcionamento passo a passo
 
 **1. Inicialização**
 
@@ -191,12 +191,17 @@
 
 &emsp;**Atenção:** o A* escolhe o menor $f$ entre **todos** os candidatos da `OPEN`, não apenas entre os vizinhos do nó atual. Em caso de empate, a escolha depende da regra de desempate adotada.
 
-### Algoritmos correlatos
+### 7.2 Algoritmos correlatos
 
-- **7.1 Busca Gulosa (*Greedy Best-First Search*):** utiliza $f(n) = h(n)$. Prioriza o nó que parece estar mais próximo do objetivo, ignorando o custo já percorrido.
-- **7.2 Dijkstra:** utiliza apenas o custo acumulado, $f(n) = g(n)$. Pode explorar muitas regiões irrelevantes para alcançar o destino.
+### i) Busca Gulosa (*Greedy Best-First Search*):
 
-### 7.3 Heurísticas: Manhattan, Euclidiana e Octile
+&emsp;Utiliza $f(n) = h(n)$. Prioriza o nó que parece estar mais próximo do objetivo, ignorando o custo já percorrido.
+
+### ii) Dijkstra:
+
+&emsp;Utiliza apenas o custo acumulado, $f(n) = g(n)$. Pode explorar muitas regiões irrelevantes para alcançar o destino.
+
+### iii) Heurísticas: Manhattan, Euclidiana e Octile
 
 - **Manhattan:** adequada quando o robô pode se movimentar apenas horizontalmente e verticalmente.
 - **Euclidiana:** adequada quando o deslocamento diagonal é permitido com custo compatível.
@@ -204,7 +209,7 @@
 
 &emsp;**Admissibilidade:** uma heurística é admissível quando nunca superestima o custo mínimo real que falta para alcançar o objetivo.
 
-## Fluxo Geral da Navegação
+## 8. Fluxo Geral da Navegação
 
 **1. Sensores**
 
@@ -228,7 +233,7 @@
 
 &emsp;Execução do A* e escolha do caminho.
 
-## Arquitetura ROS 2 e Nav2
+## 9. Arquitetura ROS 2 e Nav2
 
 &emsp;O **ROS 2** é a infraestrutura que organiza a comunicação entre os componentes do sistema robótico por meio de **nós** (cada um responsável por uma função específica), que interagem via:
 
@@ -239,12 +244,13 @@
 &emsp;Ferramentas principais do ecossistema:
 
 - **Gazebo:** simulador que permite criar ambientes virtuais para testes.
+
 - **Nav2:** conjunto de ferramentas de navegação para ROS 2 que permite planejar caminhos, controlar o deslocamento e lidar com obstáculos, dividido em:
   - *Planejador (Planner):* calcula a rota até o destino.
   - *Controlador (Controller):* transforma o caminho planejado em comandos de movimento.
   - *Navegador (Navigator):* coordena o processo de navegação como um todo.
 
-### Reação ao surgimento de um obstáculo
+### 9.1 Reação ao surgimento de um obstáculo
 
 **1. Detecção**
 
@@ -280,29 +286,29 @@
 
 &emsp;O *Controller* passa a seguir o novo caminho.
 
-## Cinemática, Pose e Referenciais
+## 10. Cinemática, Pose e Referenciais
 
 - **Posição:** onde o robô está localizado em determinado referencial.
 - **Orientação:** para qual direção o robô está voltado.
 - **Pose:** combinação da posição com a orientação.
 - **Odometria:** estimativa da pose somando os deslocamentos medidos ao longo do tempo.
 
-### Restrição Não Holonômica vs. Omnidirecional
+### 10.1 Restrição Não Holonômica vs. Omnidirecional
 
 - **Robô diferencial (não holonômico):** utiliza rodas que permitem avançar, recuar e girar, mas não permitem deslocamento lateral instantâneo no modelo ideal (exige manobras semelhantes à baliza de um carro).
 - **Robô omnidirecional:** equipado com rodas especiais (como *mecanum*), pode realizar deslocamentos laterais instantâneos.
 
-### Gimbal Lock
+### 10.2 Gimbal Lock
 
 &emsp;Singularidade na representação por ângulos de Euler onde os eixos associados às rotações de *Roll* e *Yaw* ficam alinhados, fazendo com que se perca a independência entre essas duas rotações. Para contornar essa singularidade, utilizam-se **matrizes de rotação** ou **quaternions**.
 
-### Árvore de Referenciais (TF)
+### 10.3 Árvore de Referenciais (TF)
 
 - **`map`:** referencial global fixo do ambiente.
 - **`odom`:** referencial local contínuo usado para estimar o deslocamento.
 - **`base_link`:** referencial preso à estrutura física do robô.
 
-## Algoritmo D*
+## 11. Algoritmo D*
 
 &emsp;O **D\*** é um algoritmo de planejamento incremental desenvolvido para ambientes desconhecidos, parcialmente conhecidos ou que sofrem alterações dinâmicas durante a navegação. Sua grande vantagem é reaproveitar parte da busca anterior em vez de recalcular toda a rota do zero.
 
