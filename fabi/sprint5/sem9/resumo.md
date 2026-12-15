@@ -164,6 +164,9 @@
 
 &emsp;Uma partícula representa uma hipótese de pose, cada partícula possui um peso.
 
+&emsp;Uma partícula representa uma pose completa:
+\[x_i=(x_i,y_i,\theta_i)\]
+
 &emsp;O peso indica o quanto aquela hipótese é compatível com as informações disponíveis.
 
 &emsp;O conjunto de partículas aproxima a distribuição de probabilidade da pose do robô.
@@ -224,9 +227,19 @@
 
 &emsp;Nesse modelo, o filtro transforma os pontos finais dos raios do LiDAR para o referencial do mapa e verifica a distância desses pontos até o obstáculo conhecido mais próximo.
 
+&emsp;Quanto menor a distância entre o ponto final do raio do LiDAR e o obstáculo mais próximo no mapa, maior a compatibilidade daquela medição com a hipótese de pose. Portanto, maior tende a ser o peso da partícula.
+
 ## 5. Ponderação e normalização dos pesos
 
 &emsp;Ponderação atualiza o peso de cada hipótese conforme a compatibilidade com as medições.
+
+&emsp;Os pesos são atualizados conforme a probabilidade de observar as medições dos sensores caso o robô estivesse na pose representada por cada partícula.
+
+&emsp;Depois, os pesos são normalizados para que a soma de todos seja igual a 1:
+
+\[\sum_^w_i=1\]
+
+&emsp;Assim, eles podem ser interpretados como probabilidades relativas e utilizados na reamostragem.
 
 ## 6. Reamostragem: hipóteses mais fortes ganham cópias
 
@@ -238,7 +251,9 @@
 
 ## 7. Degeneração e número efetivo de partículas
 
-&emsp;Poucas partículas concentram praticamente toda a importância. perda de diversidade.
+&emsp;Poucas partículas concentram praticamente toda a importância. 
+
+&emsp;A perda de diversidade acontece quando a reamostragem gera muitas cópias de poucas hipóteses, eliminando outras possibilidades.
 
 ## 8. O problema do robô sequestrado
 
@@ -271,4 +286,21 @@ Porque, se nenhuma partícula representa a nova pose real, a ponderação e a re
 
 &emsp;AMCL adapta a quantidade de partículas utilizando o mecanismo chamado KLD-sampling, buscando equilibrar a qualidade da representação e o custo computacional.
 
+&emsp;O KLD-sampling adapta o número de partículas de acordo com a complexidade da distribuição de localização:
+
+- Quando há maior incerteza ou várias hipóteses possíveis, pode ser necessário utilizar mais partículas.
+
+- Quando o robô está bem localizado e as partículas estão concentradas, pode ser suficiente utilizar menos partículas.
+
 &emsp;O AMCL corrige a posição estimada do robô em relação ao mapa, enquanto a odometria ou o EKF fornece o movimento local contínuo.
+
+---
+
+## Comparação
+
+| EKF | Filtro de partículas |
+|---|---|
+| Representa a pose por uma distribuição Gaussiana. | Representa a pose por várias partículas. |
+| Mantém uma média e uma covariância. | Mantém poses e pesos. |
+| Representa uma hipótese principal. | Pode representar múltiplas hipóteses. |
+| Utiliza Jacobianas para linearizar modelos. | Utiliza amostragem e ponderação probabilística. |
